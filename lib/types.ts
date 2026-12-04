@@ -23,6 +23,14 @@ export type CaseRow = {
   prompt?: string;
   model?: string;
   lang?: string;
+  toolFailures?: number;
+  toolCalls?: number;
+  checksSummary?: string;
+  finalResponse?: string;
+  runGroupId?: string;
+  runSuccess?: boolean;
+  outcomeScore?: number | null;
+  record?: string;
 };
 
 export type LanguageSummary = {

@@ -24,23 +24,32 @@ export function CaseTable({ rows }: CaseTableProps) {
         >
           <Table.Header>
             <Table.Column isRowHeader>Case</Table.Column>
+            <Table.Column>Arm</Table.Column>
             <Table.Column>Result</Table.Column>
+            <Table.Column>Model</Table.Column>
             <Table.Column>Turns</Table.Column>
             <Table.Column>Wall</Table.Column>
             <Table.Column>Input tok</Table.Column>
             <Table.Column>Output tok</Table.Column>
+            <Table.Column>Tool fail</Table.Column>
             {showFailure ? <Table.Column>Class</Table.Column> : null}
             {showFailure ? <Table.Column>Failure</Table.Column> : null}
-            <Table.Column>Issues</Table.Column>
+            <Table.Column>Failed checks</Table.Column>
           </Table.Header>
           <Table.Body>
             {rows.map((row) => (
               <Table.Row key={row.caseId}>
                 <Table.Cell className="font-mono text-xs">
-                  {shortCaseId(row.caseId)}
+                  {shortCaseId(row.baseCaseId || row.caseId)}
+                </Table.Cell>
+                <Table.Cell className="text-xs text-muted">
+                  {row.arm || "—"}
                 </Table.Cell>
                 <Table.Cell>
                   <PassChip ok={row.success} />
+                </Table.Cell>
+                <Table.Cell className="text-xs text-muted">
+                  {row.model || "—"}
                 </Table.Cell>
                 <Table.Cell className="tabular-nums">{row.turns}</Table.Cell>
                 <Table.Cell className="tabular-nums">
@@ -52,6 +61,9 @@ export function CaseTable({ rows }: CaseTableProps) {
                 <Table.Cell className="tabular-nums">
                   {formatTokens(row.outputTokens)}
                 </Table.Cell>
+                <Table.Cell className="tabular-nums">
+                  {row.toolFailures ?? 0}
+                </Table.Cell>
                 {showFailure ? (
                   <Table.Cell className="text-xs capitalize text-muted">
                     {row.failureClass || "—"}
@@ -62,7 +74,7 @@ export function CaseTable({ rows }: CaseTableProps) {
                     {row.failureSummary || row.proposedFix || "—"}
                   </Table.Cell>
                 ) : null}
-                <Table.Cell className="text-xs text-muted">
+                <Table.Cell className="max-w-xs text-xs text-muted">
                   {row.validationIssues || "—"}
                 </Table.Cell>
               </Table.Row>

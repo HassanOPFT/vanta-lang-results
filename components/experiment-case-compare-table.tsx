@@ -103,6 +103,8 @@ export function ExperimentCaseCompareTable({ languages }: Props) {
               <th className="px-3 py-2 font-medium">Wall</th>
               <th className="px-3 py-2 font-medium">In tok</th>
               <th className="px-3 py-2 font-medium">Out tok</th>
+              <th className="px-3 py-2 font-medium">Tool fail</th>
+              <th className="px-3 py-2 font-medium">Model</th>
             </tr>
           </thead>
           <tbody>
@@ -147,6 +149,12 @@ export function ExperimentCaseCompareTable({ languages }: Props) {
                   </td>
                   <td className={`${cell} tabular-nums`}>
                     {item.row ? formatTokens(item.row.outputTokens) : "—"}
+                  </td>
+                  <td className={`${cell} tabular-nums`}>
+                    {item.row ? (item.row.toolFailures ?? 0) : "—"}
+                  </td>
+                  <td className={`${cell} text-xs text-muted`}>
+                    {item.row?.model || "—"}
                   </td>
                 </tr>
               );

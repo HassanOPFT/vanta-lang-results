@@ -63,6 +63,37 @@ export function ExperimentCaseBriefs({ rows }: Props) {
                   {row.model || "—"} · {row.backend || "—"}
                 </dd>
               </div>
+              <div>
+                <dt className="text-xs text-muted">Wall / turns / tokens</dt>
+                <dd className="text-xs tabular-nums text-foreground">
+                  {formatSeconds(row.wallClockSeconds)} · {row.turns} turns ·{" "}
+                  {formatTokens(row.inputTokens)} in /{" "}
+                  {formatTokens(row.outputTokens)} out
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-muted">Tools</dt>
+                <dd className="text-xs tabular-nums text-foreground">
+                  {row.toolCalls ?? "—"} calls · {row.toolFailures ?? 0}{" "}
+                  failures
+                </dd>
+              </div>
+              {row.runGroupId ? (
+                <div>
+                  <dt className="text-xs text-muted">Run group</dt>
+                  <dd className="font-mono text-xs text-foreground">
+                    {row.runGroupId}
+                  </dd>
+                </div>
+              ) : null}
+              {row.record ? (
+                <div>
+                  <dt className="text-xs text-muted">Result file</dt>
+                  <dd className="break-all font-mono text-xs text-muted">
+                    {row.record}
+                  </dd>
+                </div>
+              ) : null}
               {row.how ? (
                 <div className="sm:col-span-2">
                   <dt className="text-xs text-muted">How it works</dt>
@@ -75,7 +106,34 @@ export function ExperimentCaseBriefs({ rows }: Props) {
                   <dd className="text-foreground">{row.failureSummary}</dd>
                 </div>
               ) : null}
+              {row.validationIssues ? (
+                <div className="sm:col-span-2">
+                  <dt className="text-xs text-muted">Failed checks</dt>
+                  <dd className="font-mono text-xs text-danger">
+                    {row.validationIssues}
+                  </dd>
+                </div>
+              ) : null}
+              {row.checksSummary ? (
+                <div className="sm:col-span-2">
+                  <dt className="text-xs text-muted">Verification checks</dt>
+                  <dd className="max-h-40 overflow-auto whitespace-pre-wrap font-mono text-xs text-muted">
+                    {row.checksSummary}
+                  </dd>
+                </div>
+              ) : null}
             </dl>
+
+            {row.finalResponse ? (
+              <div>
+                <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted">
+                  Agent final response
+                </p>
+                <pre className="max-h-48 overflow-auto whitespace-pre-wrap rounded-md border border-separator bg-content2/40 p-3 text-xs leading-relaxed text-foreground">
+                  {row.finalResponse}
+                </pre>
+              </div>
+            ) : null}
 
             {row.prompt ? (
               <div>

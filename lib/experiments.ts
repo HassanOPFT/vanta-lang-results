@@ -164,6 +164,14 @@ export type ExperimentLangDetail = ExperimentLangSummary & {
     prompt?: string;
     model?: string;
     lang?: string;
+    toolFailures?: number;
+    toolCalls?: number;
+    checksSummary?: string;
+    finalResponse?: string;
+    runGroupId?: string;
+    runSuccess?: boolean;
+    outcomeScore?: number | null;
+    record?: string;
   }>;
 };
 
@@ -192,6 +200,14 @@ export function toLanguageDetail(lang: ExperimentLangDetail): LanguageDetail {
     prompt: r.prompt,
     model: r.model,
     lang: r.lang,
+    toolFailures: r.toolFailures,
+    toolCalls: r.toolCalls,
+    checksSummary: r.checksSummary,
+    finalResponse: r.finalResponse,
+    runGroupId: r.runGroupId,
+    runSuccess: r.runSuccess,
+    outcomeScore: r.outcomeScore,
+    record: r.record,
   }));
   return {
     condition: lang.condition,
