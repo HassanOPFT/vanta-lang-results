@@ -60,10 +60,12 @@ export type ExperimentReportFlow = {
 export type ExperimentCaseCatalogRow = {
   rule: string;
   caseId: string;
-  setup: string;
-  how: string;
+  setup?: string;
+  how?: string;
   enA: string;
   enB: string;
+  srA?: string;
+  srB?: string;
   arA: string;
   arB: string;
   tldr: string;

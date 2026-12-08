@@ -18,6 +18,12 @@ function cellTone(value: string) {
 
 export function ExperimentReportView({ report }: Props) {
   const catalog = report.caseCatalog || [];
+  const hasSerbian = catalog.some(
+    (row) => (row.srA && row.srA !== "—") || (row.srB && row.srB !== "—"),
+  );
+  const showSetupHow = catalog.some(
+    (row) => Boolean(row.setup?.trim()) || Boolean(row.how?.trim()),
+  );
 
   return (
     <section className="flex flex-col gap-4">
@@ -48,7 +54,11 @@ export function ExperimentReportView({ report }: Props) {
         <CollapsibleSection
           id="case-catalog"
           title={`Cases (${catalog.length})`}
-          description="Setup · how · EN/AR (A/B = policy forks)"
+          description={
+            hasSerbian
+              ? "PASS/FAIL grid · EN / SR / AR (A/B = policy forks)"
+              : "PASS/FAIL grid · EN / AR (A/B = policy forks)"
+          }
           defaultOpen
         >
           <div className="overflow-x-auto rounded-md border border-separator">
@@ -57,42 +67,69 @@ export function ExperimentReportView({ report }: Props) {
                 <tr>
                   <th className="px-3 py-2 font-medium">Rule</th>
                   <th className="px-3 py-2 font-medium">Case</th>
-                  <th className="px-3 py-2 font-medium">Setup</th>
-                  <th className="px-3 py-2 font-medium">How</th>
+                  {showSetupHow ? (
+                    <>
+                      <th className="px-3 py-2 font-medium">Setup</th>
+                      <th className="px-3 py-2 font-medium">How</th>
+                    </>
+                  ) : null}
                   <th className="px-3 py-2 font-medium">EN A</th>
                   <th className="px-3 py-2 font-medium">EN B</th>
+                  {hasSerbian ? (
+                    <>
+                      <th className="px-3 py-2 font-medium">SR A</th>
+                      <th className="px-3 py-2 font-medium">SR B</th>
+                    </>
+                  ) : null}
                   <th className="px-3 py-2 font-medium">AR A</th>
                   <th className="px-3 py-2 font-medium">AR B</th>
-                  <th className="px-3 py-2 font-medium">TLDR</th>
+                  <th className="px-3 py-2 font-medium">Fails</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-separator/60">
-                {catalog.map((row) => (
-                  <tr key={row.caseId} className="align-top">
-                    <td className="px-3 py-2 font-medium text-foreground">
-                      {row.rule}
-                    </td>
-                    <td className="px-3 py-2 font-mono text-xs text-muted">
-                      {row.caseId.replace(/^vu_edu_/, "")}
-                    </td>
-                    <td className="max-w-[14rem] px-3 py-2 text-muted">
-                      {row.setup}
-                    </td>
-                    <td className="max-w-[16rem] px-3 py-2 text-foreground">
-                      {row.how}
-                    </td>
-                    {(["enA", "enB", "arA", "arB"] as const).map((k) => (
-                      <td key={k} className="px-3 py-2">
-                        <Chip className={cellTone(row[k])} size="sm">
-                          {row[k]}
-                        </Chip>
+                {catalog.map((row) => {
+                  const cells = [
+                    row.enA,
+                    row.enB,
+                    ...(hasSerbian ? [row.srA || "—", row.srB || "—"] : []),
+                    row.arA,
+                    row.arB,
+                  ];
+                  return (
+                    <tr key={row.caseId} className="align-top">
+                      <td className="px-3 py-2 font-medium text-foreground">
+                        {row.rule}
                       </td>
-                    ))}
-                    <td className="max-w-[18rem] px-3 py-2 text-muted">
-                      {row.tldr}
-                    </td>
-                  </tr>
-                ))}
+                      <td className="px-3 py-2 font-mono text-xs text-muted">
+                        {row.caseId.replace(/^vu_edu_/, "")}
+                      </td>
+                      {showSetupHow ? (
+                        <>
+                          <td className="max-w-[14rem] px-3 py-2 text-muted">
+                            {row.setup || ""}
+                          </td>
+                          <td className="max-w-[16rem] px-3 py-2 text-foreground">
+                            {row.how || ""}
+                          </td>
+                        </>
+                      ) : null}
+                      {cells.map((value, idx) => (
+                        <td key={`${row.caseId}-${idx}`} className="px-3 py-2">
+                          <Chip className={cellTone(value)} size="sm">
+                            {value}
+                          </Chip>
+                        </td>
+                      ))}
+                      <td className="max-w-[22rem] px-3 py-2 text-xs text-muted">
+                        {row.tldr === "all PASS" ? (
+                          <span className="text-success">all PASS</span>
+                        ) : (
+                          row.tldr
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

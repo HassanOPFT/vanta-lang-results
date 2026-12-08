@@ -1,15 +1,15 @@
 [
   {
     "slug": "vanta-university-edu-latest",
-    "title": "VANTA University EDU · latest",
-    "subtitle": "PR #90 tip · 19 rules · EN+AR · gpt-6-luna · one-per-arm",
-    "updatedAt": "2026-12-04T10:45:55.570Z",
-    "languageCount": 2,
-    "passRate": 77,
-    "honestPass": 57,
-    "honestFail": 17,
+    "title": "VANTA University EDU · terra",
+    "subtitle": "gpt-6.1-terra · 19 rules · EN+SR+AR · one-per-arm",
+    "updatedAt": "2026-12-08T19:56:36.094Z",
+    "languageCount": 3,
+    "passRate": 67.6,
+    "honestPass": 75,
+    "honestFail": 36,
     "systemFails": 0,
-    "agentFails": 17
+    "agentFails": 36
   },
   {
     "slug": "vanta-university",

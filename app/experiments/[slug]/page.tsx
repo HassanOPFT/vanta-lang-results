@@ -131,6 +131,61 @@ export default function ExperimentDetailPage() {
 
       {index.report ? <ExperimentReportView report={index.report} /> : null}
 
+      <CollapsibleSection
+        title={`Failures (${visibleFails.length})`}
+        description="Check-level fail notes"
+        defaultOpen
+        actions={
+          <div className="flex gap-1">
+            {(["all", "system", "agent"] as const).map((f) => (
+              <button
+                key={f}
+                className={
+                  failFilter === f
+                    ? "rounded-md bg-accent/15 px-3 py-1.5 text-sm font-medium text-accent"
+                    : "rounded-md px-3 py-1.5 text-sm text-muted hover:text-foreground"
+                }
+                type="button"
+                onClick={() => setFailFilter(f)}
+              >
+                {f}
+              </button>
+            ))}
+          </div>
+        }
+      >
+        {visibleFails.length === 0 ? (
+          <p className="text-sm text-muted">No failures in this filter.</p>
+        ) : (
+          <div className="flex flex-col gap-2">
+            {visibleFails.map((f) => (
+              <Card
+                key={`${f.condition}-${f.caseId}-${f.record || ""}`}
+                className="border border-separator bg-surface/80 shadow-none"
+              >
+                <Card.Content className="flex flex-col gap-1.5 p-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <NextLink
+                      className="text-sm font-semibold text-foreground no-underline hover:text-accent"
+                      href={`/experiments/${index.slug}/${f.condition}`}
+                    >
+                      {f.display}
+                    </NextLink>
+                    <span className="font-mono text-xs text-muted">
+                      {shortCaseId(f.caseId)}
+                    </span>
+                    <Chip className={classTone(f.failure_class)} size="sm">
+                      {f.failure_class || "unknown"}
+                    </Chip>
+                  </div>
+                  <p className="text-sm text-foreground">{f.failure_summary}</p>
+                </Card.Content>
+              </Card>
+            ))}
+          </div>
+        )}
+      </CollapsibleSection>
+
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-semibold text-foreground">Languages</h2>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -226,70 +281,10 @@ export default function ExperimentDetailPage() {
         </CollapsibleSection>
       ) : null}
 
-      <CollapsibleSection
-        title={`Failures (${visibleFails.length})`}
-        description="Annotated system vs agent notes"
-        actions={
-          <div className="flex gap-1">
-            {(["all", "system", "agent"] as const).map((f) => (
-              <button
-                key={f}
-                className={
-                  failFilter === f
-                    ? "rounded-md bg-accent/15 px-3 py-1.5 text-sm font-medium text-accent"
-                    : "rounded-md px-3 py-1.5 text-sm text-muted hover:text-foreground"
-                }
-                type="button"
-                onClick={() => setFailFilter(f)}
-              >
-                {f}
-              </button>
-            ))}
-          </div>
-        }
-      >
-        {visibleFails.length === 0 ? (
-          <p className="text-sm text-muted">No failures in this filter.</p>
-        ) : (
-          <div className="flex flex-col gap-2">
-            {visibleFails.map((f) => (
-              <Card
-                key={`${f.condition}-${f.caseId}-${f.record || ""}`}
-                className="border border-separator bg-surface/80 shadow-none"
-              >
-                <Card.Content className="flex flex-col gap-2 p-4">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <NextLink
-                      className="text-sm font-semibold text-foreground no-underline hover:text-accent"
-                      href={`/experiments/${index.slug}/${f.condition}`}
-                    >
-                      {f.display}
-                    </NextLink>
-                    <span className="font-mono text-xs text-muted">
-                      {shortCaseId(f.caseId)}
-                    </span>
-                    <Chip className={classTone(f.failure_class)} size="sm">
-                      {f.failure_class || "unknown"}
-                    </Chip>
-                  </div>
-                  <p className="text-sm text-foreground">{f.failure_summary}</p>
-                  {f.proposed_fix ? (
-                    <p className="text-sm text-muted">
-                      <span className="font-medium text-foreground">Fix: </span>
-                      {f.proposed_fix}
-                    </p>
-                  ) : null}
-                </Card.Content>
-              </Card>
-            ))}
-          </div>
-        )}
-      </CollapsibleSection>
-
       {details.length > 0 ? (
         <CollapsibleSection
           title="Full case metrics"
-          description="Compare EN/AR runs side by side"
+          description="Compare languages side by side"
         >
           <ExperimentCaseCompareTable languages={details} />
         </CollapsibleSection>
