@@ -45,20 +45,32 @@ export default function ExperimentDetailPage() {
 
   useEffect(() => {
     if (!slug) return;
+    let cancelled = false;
+    // Paint hub KPIs as soon as index arrives; load fails/details after.
     loadExperiment(slug)
-      .then(async (idx) => {
+      .then((idx) => {
+        if (cancelled) return null;
         setIndex(idx);
-        const [langs, f] = await Promise.all([
+        return Promise.all([
+          loadExperimentFails(slug),
           loadExperimentLanguages(
             slug,
             idx.languages.map((l) => l.condition),
           ),
-          loadExperimentFails(slug),
         ]);
-        setDetails(langs.map(toLanguageDetail));
-        setFails(f);
       })
-      .catch((err: Error) => setError(err.message));
+      .then((payload) => {
+        if (cancelled || !payload) return;
+        const [f, langs] = payload;
+        setFails(f);
+        setDetails(langs.map(toLanguageDetail));
+      })
+      .catch((err: Error) => {
+        if (!cancelled) setError(err.message);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [slug]);
 
   const visibleFails = useMemo(() => {
@@ -135,9 +147,9 @@ export default function ExperimentDetailPage() {
       {index.report ? <ExperimentReportView report={index.report} /> : null}
 
       <CollapsibleSection
-        title={`Failures (${visibleFails.length})`}
-        description="Check-level fail notes"
-        defaultOpen
+        title={`Failures (${visibleFails.length || index.honestFail})`}
+        description="Check-level fail notes · arm id, hash, agent vs system"
+        defaultOpen={index.honestFail <= 20}
         actions={
           <div className="flex gap-1">
             {(["all", "system", "agent"] as const).map((f) => (

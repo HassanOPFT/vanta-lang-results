@@ -113,6 +113,7 @@ function main() {
   let agentFails = 0;
   const fails = [];
   const languages = [];
+  // Keep index lean — full per-arm fail text lives in fails.json only.
   const clusters = [];
   const detailFiles = {};
 
@@ -200,28 +201,6 @@ function main() {
         outcomeScore: rec?.outcome?.score ?? null,
         record: path.basename(arm.record),
         runHash: arm.run_hash,
-      });
-    }
-
-    // one cluster per failing arm (no pattern grouping)
-    for (const arm of list.filter((a) => a.status !== "pass")) {
-      clusters.push({
-        caseId: arm.arm_id,
-        failCount: 1,
-        langs: [g.display],
-        dominantRootCause: arm.reason || "",
-        failureClass: arm.failure_type || "unknown",
-        failureSummary: arm.reason || "",
-        proposedFix: "",
-        shouldFixSystem: arm.failure_type === "system" ? "yes" : "no",
-        examples: [
-          {
-            condition: g.condition,
-            record: path.basename(arm.record),
-            rootCause: arm.reason || "",
-            runHash: arm.run_hash,
-          },
-        ],
       });
     }
 
