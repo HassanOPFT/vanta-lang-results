@@ -1,33 +1,45 @@
 [
   {
+    "slug": "edu-leakfix-headed",
+    "title": "EDU leak-fix · headed",
+    "subtitle": "Opaque Moodle IDs · V2/V3 · latest-per-arm · gpt-6.1-terra headed",
+    "updatedAt": "2026-12-18T10:05:51.255Z",
+    "languageCount": 4,
+    "passRate": 31.4,
+    "honestPass": 27,
+    "honestFail": 59,
+    "systemFails": 14,
+    "agentFails": 45
+  },
+  {
     "slug": "vanta-university-edu-latest",
     "title": "VANTA University EDU · terra",
     "subtitle": "gpt-6.1-terra · 19 rules · EN+SR+AR · one-per-arm",
-    "updatedAt": "2026-12-08T19:56:36.094Z",
+    "updatedAt": "2026-12-18T09:51:45.933Z",
     "languageCount": 3,
-    "passRate": 67.6,
-    "honestPass": 75,
-    "honestFail": 36,
+    "passRate": 73,
+    "honestPass": 92,
+    "honestFail": 34,
     "systemFails": 0,
-    "agentFails": 36
+    "agentFails": 34
   },
   {
     "slug": "vanta-university",
     "title": "VANTA University EDU",
     "subtitle": "19 rules · EN+AR · gpt-6-luna · honest verify",
-    "updatedAt": "2026-11-27T14:51:15.874Z",
+    "updatedAt": "2026-12-18T09:51:44.045Z",
     "languageCount": 2,
-    "passRate": 70.3,
-    "honestPass": 52,
-    "honestFail": 22,
+    "passRate": 77,
+    "honestPass": 57,
+    "honestFail": 17,
     "systemFails": 0,
-    "agentFails": 22
+    "agentFails": 17
   },
   {
     "slug": "moodle-ws-api",
     "title": "Moodle WS API track",
     "subtitle": "EN+AR · stock wsfunctions · no browser",
-    "updatedAt": "2026-11-26T21:40:14.467Z",
+    "updatedAt": "2026-12-18T09:51:43.351Z",
     "languageCount": 2,
     "passRate": 73.1,
     "honestPass": 38,

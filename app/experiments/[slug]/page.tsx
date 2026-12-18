@@ -121,7 +121,10 @@ export default function ExperimentDetailPage() {
           value={`${index.honestPass}/${index.totalCases}`}
         />
         <StatCard label="Pass rate" value={formatPercent(index.passRate)} />
-        <StatCard label="Languages" value={String(index.languageCount)} />
+        <StatCard
+          label={index.slug === "edu-leakfix-headed" ? "Groups" : "Languages"}
+          value={String(index.languageCount)}
+        />
         <StatCard
           label="Fails"
           value={`${index.agentFails + index.systemFails}`}
@@ -169,11 +172,18 @@ export default function ExperimentDetailPage() {
                       className="text-sm font-semibold text-foreground no-underline hover:text-accent"
                       href={`/experiments/${index.slug}/${f.condition}`}
                     >
-                      {f.display}
+                      {f.group || f.display}
                     </NextLink>
                     <span className="font-mono text-xs text-muted">
-                      {shortCaseId(f.caseId)}
+                      {index.slug === "edu-leakfix-headed"
+                        ? f.caseId
+                        : shortCaseId(f.caseId)}
                     </span>
+                    {f.run_hash ? (
+                      <span className="font-mono text-[11px] text-muted">
+                        hash {f.run_hash.slice(0, 12)}
+                      </span>
+                    ) : null}
                     <Chip className={classTone(f.failure_class)} size="sm">
                       {f.failure_class || "unknown"}
                     </Chip>
@@ -187,7 +197,9 @@ export default function ExperimentDetailPage() {
       </CollapsibleSection>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-semibold text-foreground">Languages</h2>
+        <h2 className="text-lg font-semibold text-foreground">
+          {index.slug === "edu-leakfix-headed" ? "Groups" : "Languages"}
+        </h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {langsSorted.map((lang) => (
             <NextLink

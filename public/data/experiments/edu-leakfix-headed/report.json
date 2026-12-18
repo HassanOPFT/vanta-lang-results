@@ -1,0 +1,25 @@
+{
+  "title": "EDU leak-fix · headed",
+  "blurb": "Opaque Moodle IDs · latest arm per condition · V2/V3 headed suite after seed leak-fix.",
+  "audience": "Engineers/researchers — current suite status without opening result folders.",
+  "resultsHeadline": [
+    "Overall: 27 pass / 59 fail of 86 arms (latest-per-arm).",
+    "V2: 27 pass / 9 fail.",
+    "V3 family: 0 pass / 50 fail (V3 36 · V3.2 6 · V3.6 8).",
+    "Failure types: 45 agent · 14 system.",
+    "Source: VANTA PR #98 leak-fix commit 4732c41 · results commit b4deb86 (197 newest JSONs)."
+  ],
+  "layers": [
+    {
+      "level": "Overview",
+      "title": "What this suite is",
+      "body": "Headed re-run of every V2/V3 case whose seed files were modified for opaque Moodle IDs. One newest result JSON per arm. Classic 19 EDU A/B cases are a separate experiment."
+    },
+    {
+      "level": "Reading fails",
+      "title": "Per-arm reasons",
+      "body": "Each failing arm lists its run hash, group, agent vs system class, and a one-line reason taken from that arm’s verifier checks or runner failure — not a pattern bucket."
+    }
+  ],
+  "flows": []
+}

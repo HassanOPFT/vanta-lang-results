@@ -125,6 +125,8 @@ export type ExperimentFail = {
   condition: string;
   display: string;
   caseId: string;
+  run_hash?: string;
+  group?: string;
   failure_class?: string;
   failure_summary?: string;
   should_fix_system?: string;
