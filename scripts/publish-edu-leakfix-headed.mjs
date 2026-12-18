@@ -69,7 +69,31 @@ function wallSeconds(rec) {
 }
 
 function main() {
+  const committedIndex = path.join(OUT, "index.json");
   if (!fs.existsSync(FAILURES_PATH)) {
+    if (fs.existsSync(committedIndex)) {
+      console.log(
+        `Missing ${FAILURES_PATH}\nUsing committed ${committedIndex} (Vercel / offline build).`,
+      );
+      // Keep registry entry in sync with committed index.
+      const index = readJson(committedIndex);
+      const registry = fs.existsSync(REGISTRY) ? readJson(REGISTRY) : [];
+      const summary = {
+        slug: SLUG,
+        title: index.title,
+        subtitle: index.subtitle,
+        updatedAt: index.updatedAt,
+        languageCount: index.languageCount,
+        passRate: index.passRate,
+        honestPass: index.honestPass,
+        honestFail: index.honestFail,
+        systemFails: index.systemFails,
+        agentFails: index.agentFails,
+      };
+      const next = [summary, ...registry.filter((e) => e.slug !== SLUG)];
+      fs.writeFileSync(REGISTRY, JSON.stringify(next, null, 2) + "\n");
+      return;
+    }
     throw new Error(`Missing ${FAILURES_PATH} — run extract script first`);
   }
   const payload = readJson(FAILURES_PATH);
