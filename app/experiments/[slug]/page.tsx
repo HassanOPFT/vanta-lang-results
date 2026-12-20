@@ -10,6 +10,7 @@ import { ExperimentCaseCompareTable } from "@/components/experiment-case-compare
 import { ExperimentReportView } from "@/components/experiment-report";
 import { StatCard } from "@/components/stat-card";
 import {
+  isGroupedExperiment,
   loadExperiment,
   loadExperimentFails,
   loadExperimentLanguages,
@@ -134,7 +135,7 @@ export default function ExperimentDetailPage() {
         />
         <StatCard label="Pass rate" value={formatPercent(index.passRate)} />
         <StatCard
-          label={index.slug === "edu-leakfix-headed" ? "Groups" : "Languages"}
+          label={isGroupedExperiment(index.slug) ? "Groups" : "Languages"}
           value={String(index.languageCount)}
         />
         <StatCard
@@ -187,7 +188,7 @@ export default function ExperimentDetailPage() {
                       {f.group || f.display}
                     </NextLink>
                     <span className="font-mono text-xs text-muted">
-                      {index.slug === "edu-leakfix-headed"
+                      {isGroupedExperiment(index.slug)
                         ? f.caseId
                         : shortCaseId(f.caseId)}
                     </span>
@@ -210,7 +211,7 @@ export default function ExperimentDetailPage() {
 
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-semibold text-foreground">
-          {index.slug === "edu-leakfix-headed" ? "Groups" : "Languages"}
+          {isGroupedExperiment(index.slug) ? "Groups" : "Languages"}
         </h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {langsSorted.map((lang) => (

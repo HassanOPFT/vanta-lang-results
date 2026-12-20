@@ -229,6 +229,15 @@ export function toLanguageDetail(lang: ExperimentLangDetail): LanguageDetail {
   };
 }
 
+const GROUPED_EXPERIMENT_SLUGS = new Set([
+  "edu-leakfix-headed",
+  "edu-leakfix-latest",
+]);
+
+export function isGroupedExperiment(slug: string): boolean {
+  return GROUPED_EXPERIMENT_SLUGS.has(slug);
+}
+
 export function toLanguageSummaries(
   languages: ExperimentLangSummary[],
 ): LanguageSummary[] {

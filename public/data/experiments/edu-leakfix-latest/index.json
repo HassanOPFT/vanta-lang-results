@@ -1,0 +1,117 @@
+{
+  "slug": "edu-leakfix-latest",
+  "title": "EDU leak-fix · latest",
+  "subtitle": "Opaque Moodle IDs · V2/V3 · latest-per-arm · gpt-6.1-terra headed",
+  "experiment": "edu-leakfix-latest",
+  "harness": "openai_direct headed · VANTA-vu-pr leak-fix",
+  "updatedAt": "2026-12-20T21:46:11.735Z",
+  "source": "VANTA-vu-pr@b4deb86",
+  "worktreeHint": "VANTA-vu-pr · feature/edu-combine-v3-onto-pr90 · 4732c41 leak-fix · b4deb86 results",
+  "languageCount": 4,
+  "totalCases": 86,
+  "honestPass": 27,
+  "honestFail": 59,
+  "passRate": 31.4,
+  "systemFails": 14,
+  "agentFails": 45,
+  "unknownFails": 0,
+  "languages": [
+    {
+      "code": "v2",
+      "condition": "v2",
+      "display": "V2",
+      "cases": 36,
+      "honestPass": 27,
+      "honestFail": 9,
+      "passRate": 75,
+      "meanWallPass": 162.65476746029324,
+      "meanTurns": 29.67,
+      "totalInputTokens": 138356745,
+      "totalOutputTokens": 47014,
+      "issueCount": 9,
+      "suite": "VANTA-vu-pr@b4deb86",
+      "blurb": "V2 modified-seed arms"
+    },
+    {
+      "code": "v3",
+      "condition": "v3",
+      "display": "V3",
+      "cases": 36,
+      "honestPass": 0,
+      "honestFail": 36,
+      "passRate": 0,
+      "meanWallPass": null,
+      "meanTurns": 46,
+      "totalInputTokens": 292248200,
+      "totalOutputTokens": 75188,
+      "issueCount": 36,
+      "suite": "VANTA-vu-pr@b4deb86",
+      "blurb": "V3 episodes (excl. 3.2 / 3.6)"
+    },
+    {
+      "code": "v3_2",
+      "condition": "v3_2",
+      "display": "V3.2",
+      "cases": 6,
+      "honestPass": 0,
+      "honestFail": 6,
+      "passRate": 0,
+      "meanWallPass": null,
+      "meanTurns": 44,
+      "totalInputTokens": 49503948,
+      "totalOutputTokens": 12950,
+      "issueCount": 6,
+      "suite": "VANTA-vu-pr@b4deb86",
+      "blurb": "Roles & access"
+    },
+    {
+      "code": "v3_6",
+      "condition": "v3_6",
+      "display": "V3.6",
+      "cases": 8,
+      "honestPass": 0,
+      "honestFail": 8,
+      "passRate": 0,
+      "meanWallPass": null,
+      "meanTurns": 59.38,
+      "totalInputTokens": 107922953,
+      "totalOutputTokens": 19070,
+      "issueCount": 8,
+      "suite": "VANTA-vu-pr@b4deb86",
+      "blurb": "Before the board (requeue)"
+    }
+  ],
+  "clusters": [],
+  "headlineFindings": [
+    "Overall: 27 pass / 59 fail of 86 arms (latest-per-arm).",
+    "V2: 27 pass / 9 fail.",
+    "V3 family: 0 pass / 50 fail (V3 36 · V3.2 6 · V3.6 8).",
+    "Failure types: 45 agent · 14 system.",
+    "Source: VANTA PR #98 leak-fix commit 4732c41 · results commit b4deb86 (197 newest leak-fix JSONs; 86 V2/V3 arms on this card)."
+  ],
+  "report": {
+    "title": "EDU leak-fix · latest",
+    "blurb": "Opaque Moodle IDs · latest arm per condition · V2/V3 headed suite after seed leak-fix.",
+    "audience": "Engineers/researchers — current suite status without opening result folders.",
+    "resultsHeadline": [
+      "Overall: 27 pass / 59 fail of 86 arms (latest-per-arm).",
+      "V2: 27 pass / 9 fail.",
+      "V3 family: 0 pass / 50 fail (V3 36 · V3.2 6 · V3.6 8).",
+      "Failure types: 45 agent · 14 system.",
+      "Source: VANTA PR #98 leak-fix commit 4732c41 · results commit b4deb86 (197 newest leak-fix JSONs; 86 V2/V3 arms on this card)."
+    ],
+    "layers": [
+      {
+        "level": "Overview",
+        "title": "What this suite is",
+        "body": "Headed re-run of every V2/V3 case whose seed files were modified for opaque Moodle IDs. One newest result JSON per arm from the leak-fix keep set. Classic 19 EDU A/B cases stay off this card."
+      },
+      {
+        "level": "Reading fails",
+        "title": "Per-arm reasons",
+        "body": "Each failing arm lists its run hash, group, agent vs system class, and a one-line reason taken from that arm’s verifier checks or runner failure — not a pattern bucket."
+      }
+    ],
+    "flows": []
+  }
+}

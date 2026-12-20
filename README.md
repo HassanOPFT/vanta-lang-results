@@ -12,6 +12,12 @@ Moodle WS API experiment (optional report under `/experiments/moodle-ws-api`) is
 npm run publish-moodle-ws-api
 ```
 
+EDU leak-fix latest card (`/experiments/edu-leakfix-latest`) is built from the terra headed keep set in `../VANTA-vu-pr` commit `b4deb86`:
+
+```bash
+npm run publish-edu-leakfix-latest
+```
+
 ```bash
 npm run publish-data
 npm run publish-moodle-ws-api

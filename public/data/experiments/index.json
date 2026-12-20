@@ -1,5 +1,17 @@
 [
   {
+    "slug": "edu-leakfix-latest",
+    "title": "EDU leak-fix · latest",
+    "subtitle": "Opaque Moodle IDs · V2/V3 · latest-per-arm · gpt-6.1-terra headed",
+    "updatedAt": "2026-12-20T21:46:11.735Z",
+    "languageCount": 4,
+    "passRate": 31.4,
+    "honestPass": 27,
+    "honestFail": 59,
+    "systemFails": 14,
+    "agentFails": 45
+  },
+  {
     "slug": "edu-leakfix-headed",
     "title": "EDU leak-fix · headed",
     "subtitle": "Opaque Moodle IDs · V2/V3 · latest-per-arm · gpt-6.1-terra headed",
