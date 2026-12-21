@@ -1,19 +1,30 @@
 {
   "title": "EDU leak-fix · latest",
-  "blurb": "Opaque Moodle IDs · latest arm per condition · V2/V3 headed suite after seed leak-fix.",
+  "blurb": "Opaque Moodle IDs · latest arm per condition · V2/V3 headed suite after seed leak-fix, with overnight timeout reruns overlaid.",
   "audience": "Engineers/researchers — current suite status without opening result folders.",
   "resultsHeadline": [
-    "Overall: 27 pass / 59 fail of 86 arms (latest-per-arm).",
-    "V2: 27 pass / 9 fail.",
-    "V3 family: 0 pass / 50 fail (V3 36 · V3.2 6 · V3.6 8).",
-    "Failure types: 45 agent · 14 system.",
-    "Source: VANTA PR #98 leak-fix commit 4732c41 · results commit b4deb86 (197 newest leak-fix JSONs; 86 V2/V3 arms on this card)."
+    "Overall: 31 pass / 55 fail of 86 arms (36%).",
+    "Languages: Arabic 10/28 (35.7%) · English 11/30 (36.7%) · Serbian 10/28 (35.7%).",
+    "V2: 29 pass / 7 fail.",
+    "V3 family: 2 pass / 48 fail (V3 36 · V3.2 6 · V3.6 8).",
+    "Failure types: 54 agent · 1 system.",
+    "Source: leak-fix keep set b4deb86 plus 14 overnight timeout reruns (timeout 2700s, gpt-6.1-terra headed)."
   ],
   "layers": [
     {
       "level": "Overview",
       "title": "What this suite is",
-      "body": "Headed re-run of every V2/V3 case whose seed files were modified for opaque Moodle IDs. One newest result JSON per arm from the leak-fix keep set. Classic 19 EDU A/B cases stay off this card."
+      "body": "Headed leak-fix suite for every V2/V3 case whose seed files were modified for opaque Moodle IDs. Fourteen timeout arms were rerun overnight at 2700s and replace the matching keep-set records. Classic 19 EDU A/B cases stay off this card."
+    },
+    {
+      "level": "Languages",
+      "title": "Pass rates by language",
+      "body": "Arabic, English, and Serbian pass percentages are reported separately from the overall run percentage."
+    },
+    {
+      "level": "Tasks",
+      "title": "Per-task episode breakdown",
+      "body": "Multi-task V2/V3 episodes list pass/fail for each item inside the episode, not only the combined episode verdict. Example: V3 grade desk items i1–i11."
     },
     {
       "level": "Reading fails",

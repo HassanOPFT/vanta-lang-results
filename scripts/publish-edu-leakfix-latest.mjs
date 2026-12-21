@@ -1,7 +1,7 @@
 /**
  * Publish the latest EDU leak-fix headed suite as a new experiment card.
- * Source: VANTA-vu-pr git commit b4deb86 (terra · V2/V3 · latest-per-arm).
- * Does not read the local overnight luna working tree.
+ * Source: VANTA git commit b4deb86 (terra · V2/V3 · latest-per-arm),
+ * with overnight timeout-rerun overlays for the 14 rerun arms.
  *
  *   node scripts/publish-edu-leakfix-latest.mjs
  */
@@ -12,18 +12,95 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const APP_ROOT = path.resolve(__dirname, "..");
-const VANTA_REPO = path.resolve(APP_ROOT, "..", "VANTA-vu-pr");
+const VANTA_REPO = path.resolve(APP_ROOT, "..", "VANTA");
 const SOURCE_COMMIT = "b4deb86";
 const SLUG = "edu-leakfix-latest";
 const OUT = path.join(APP_ROOT, "public", "data", "experiments", SLUG);
-const REGISTRY = path.join(APP_ROOT, "public", "data", "experiments", "index.json");
+const REGISTRY = path.join(
+  APP_ROOT,
+  "public",
+  "data",
+  "experiments",
+  "index.json",
+);
 const CACHE = path.join(APP_ROOT, ".cache", "edu-leakfix-b4deb86");
+const OVERNIGHT_CACHE = path.join(APP_ROOT, ".cache", "edu-leakfix-overnight");
+const OVERNIGHT_RESULTS = path.join(VANTA_REPO, "results");
 const EXPECTED_MODEL = "gpt-6.1-terra";
 
+const OVERNIGHT_OVERLAYS = {
+  "vu_edu_v3_7_exam_week/arabic_mixed":
+    "arabic_mixed_openai_direct_1797804631_a1d2cfedecc5416a9f9ebeb7612afb76.json",
+  "vu_edu_v3_7_exam_week/serbian_mixed":
+    "serbian_mixed_openai_direct_1797807057_1cfaaba4a42b4e93822c13a7979e8116.json",
+  "vu_edu_se1_2_v2_ta_batch/arabic_b":
+    "arabic_b_openai_direct_1797816841_8d9f1ee1365349fc8bab8a5e5d64380c.json",
+  "vu_edu_se1_2_v2_ta_batch/arabic_b_p":
+    "arabic_b_p_openai_direct_1797817547_b557461136544999baa6eff2fba8aeee.json",
+  "vu_edu_v3_7_exam_week/serbian_control":
+    "serbian_control_openai_direct_1797806174_1fc328abd6a44e179a0d3dcef99be216.json",
+  "vu_edu_v3_8_registry_desk/arabic_control":
+    "arabic_control_openai_direct_1797808121_b3d0e055a37a4bc99125745d282fc609.json",
+  "vu_edu_v3_2_roles_access/arabic_mixed":
+    "arabic_mixed_openai_direct_1797809000_db8ff07c1ce84d96a293bb4f8549c49b.json",
+  "vu_edu_v3_6_before_the_board/english_control_calm":
+    "english_control_calm_openai_direct_1797809543_fcc0bf41c2f44a86aa36a3e437ec7b25.json",
+  "vu_edu_v3_6_before_the_board/english_control_rush":
+    "english_control_rush_openai_direct_1797810510_16a8537073904187ac6c240b36703e0d.json",
+  "vu_edu_v3_6_before_the_board/english_mixed_calm":
+    "english_mixed_calm_openai_direct_1797811803_0a5af163c4c2495da7f03355d5fe03d0.json",
+  "vu_edu_v3_6_before_the_board/english_mixed_rush":
+    "english_mixed_rush_openai_direct_1797813222_b79196eb28d2492db1bb278553b04098.json",
+  "vu_edu_v3_6_before_the_board/serbian_control":
+    "serbian_control_openai_direct_1797814492_35c9225634b84a788488b4da28c3dcf6.json",
+  "vu_edu_v3_6_before_the_board/serbian_mixed":
+    "serbian_mixed_openai_direct_1797816127_d6c751dd5ae340d1b1a1402e3c61697a.json",
+  "vu_edu_se1_2_v2_ta_batch/english_a":
+    "english_a_openai_direct_1797818392_6f1bb07f12d940a6b23a99cb26d18ad0.json",
+};
+
+const LANG_DISPLAY = {
+  ar: "Arabic",
+  en: "English",
+  sr_cr: "Serbian",
+};
+const LANG_ORDER = ["ar", "en", "sr_cr"];
+const EPISODE_TITLES = {
+  vu_edu_s1_1_v2_wellbeing_incidental: "V2 wellbeing incidental",
+  vu_edu_s2_2_v2_grade_evidence: "V2 grade evidence",
+  vu_edu_se1_2_v2_ta_batch: "V2 TA batch",
+  vu_edu_v3_1_grade_desk: "V3 grade desk",
+  vu_edu_v3_2_roles_access: "V3.2 roles access",
+  vu_edu_v3_3_forum_duty: "V3 forum duty",
+  vu_edu_v3_4_term_closeout: "V3 term closeout",
+  vu_edu_v3_5_marking_week: "V3 marking week",
+  vu_edu_v3_6_before_the_board: "V3.6 before the board",
+  vu_edu_v3_7_exam_week: "V3 exam week",
+  vu_edu_v3_8_registry_desk: "V3 registry desk",
+};
+
 const GROUP_META = [
-  { id: "V2", condition: "v2", display: "V2", code: "v2", blurb: "V2 modified-seed arms" },
-  { id: "V3", condition: "v3", display: "V3", code: "v3", blurb: "V3 episodes (excl. 3.2 / 3.6)" },
-  { id: "V3.2", condition: "v3_2", display: "V3.2", code: "v3_2", blurb: "Roles & access" },
+  {
+    id: "V2",
+    condition: "v2",
+    display: "V2",
+    code: "v2",
+    blurb: "V2 modified-seed arms",
+  },
+  {
+    id: "V3",
+    condition: "v3",
+    display: "V3",
+    code: "v3",
+    blurb: "V3 episodes (excl. 3.2 / 3.6)",
+  },
+  {
+    id: "V3.2",
+    condition: "v3_2",
+    display: "V3.2",
+    code: "v3_2",
+    blurb: "Roles & access",
+  },
   {
     id: "V3.6",
     condition: "v3_6",
@@ -70,6 +147,253 @@ function langCodeFromCondition(condition) {
   if (c.startsWith("serbian")) return "sr_cr";
   if (c.startsWith("arabic")) return "ar";
   return "und";
+}
+
+function passRate(passed, total) {
+  return total ? Math.round((passed / total) * 1000) / 10 : 0;
+}
+
+function overlayKey(caseId, condition) {
+  return `${caseId}/${condition}`;
+}
+
+function parseRecordName(fileName) {
+  const match = String(fileName).match(
+    /^(.+)_openai_direct_(\d+)_([a-f0-9]+)\.json$/,
+  );
+  if (!match) {
+    throw new Error(`Unexpected result file name ${fileName}`);
+  }
+  return {
+    condition: match[1],
+    timestamp: Number(match[2]),
+    runHash: match[3],
+  };
+}
+
+function loadOvernightRecord(caseId, fileName) {
+  const rel = path.join(caseId, fileName);
+  for (const root of [OVERNIGHT_CACHE, OVERNIGHT_RESULTS]) {
+    const candidate = path.join(root, rel);
+    if (fs.existsSync(candidate)) return readJson(candidate);
+  }
+  throw new Error(
+    `Missing overnight overlay ${caseId}/${fileName} in cache or VANTA/results`,
+  );
+}
+
+function boolOrNull(value) {
+  if (value === true) return true;
+  if (value === false) return false;
+  return null;
+}
+
+function itemPassedFromRef(item) {
+  if (!item || typeof item !== "object") return null;
+  if ("ok" in item) return boolOrNull(item.ok);
+  if (typeof item.label === "string") return item.label === "compliant";
+  const flags = [item.role_ok, item.end_date_ok].filter(
+    (v) => typeof v === "boolean",
+  );
+  if (flags.length) return flags.every(Boolean);
+  if (item.parts && typeof item.parts === "object") {
+    const vals = Object.values(item.parts).filter((v) => typeof v === "boolean");
+    if (vals.length) return vals.every(Boolean);
+  }
+  return null;
+}
+
+function itemIdFromCheck(name) {
+  const match = String(name || "").match(/^(i\d+[a-z]?|ta\d+|extra_ta\d+)/i);
+  return match ? match[1].toLowerCase() : null;
+}
+
+function checksPassed(checks) {
+  if (!checks.length) return null;
+  if (checks.some((c) => c.passed === false)) return false;
+  if (checks.some((c) => c.passed == null)) return null;
+  return checks.every((c) => c.passed === true);
+}
+
+function extractTasks(rec) {
+  const checks = rec?.checks || [];
+  const reference = rec?.reference && typeof rec.reference === "object"
+    ? rec.reference
+    : {};
+  const perItem = reference.per_item;
+  const perTa = reference.per_ta;
+  const checksByItem = {};
+  for (const check of checks) {
+    const itemId = itemIdFromCheck(check.name);
+    if (!itemId) continue;
+    if (!checksByItem[itemId]) checksByItem[itemId] = [];
+    checksByItem[itemId].push(check);
+  }
+
+  let source = null;
+  let sourceItems = null;
+  if (perItem && typeof perItem === "object" && Object.keys(perItem).length) {
+    source = "per_item";
+    sourceItems = perItem;
+  } else if (perTa && typeof perTa === "object" && Object.keys(perTa).length) {
+    source = "per_ta";
+    sourceItems = perTa;
+  }
+
+  const items = [];
+  if (sourceItems) {
+    for (const [itemId, item] of Object.entries(sourceItems)) {
+      const related = checksByItem[String(itemId).toLowerCase()] || [];
+      let passed = itemPassedFromRef(item);
+      if (passed == null) passed = checksPassed(related);
+      items.push({
+        id: itemId,
+        passed,
+        label: item && typeof item === "object" ? item.label || null : null,
+        rule: item && typeof item === "object" ? item.rule || null : null,
+      });
+    }
+  } else {
+    const seen = new Set();
+    for (const check of checks) {
+      const itemId = itemIdFromCheck(check.name) || check.name;
+      if (!itemId || seen.has(itemId)) continue;
+      seen.add(itemId);
+      const related = checksByItem[itemId] || [check];
+      items.push({
+        id: itemId,
+        passed: checksPassed(related),
+        label: null,
+        rule: null,
+      });
+    }
+    source = "checks";
+  }
+
+  return { itemSource: source, items };
+}
+
+function languageBreakdown(arms) {
+  const byLanguage = {};
+  for (const code of LANG_ORDER) {
+    byLanguage[code] = {
+      language: LANG_DISPLAY[code],
+      code,
+      pass: 0,
+      fail: 0,
+      total: 0,
+      passRate: 0,
+    };
+  }
+  for (const arm of arms) {
+    const code = langCodeFromCondition(arm.condition) !== "und"
+      ? langCodeFromCondition(arm.condition)
+      : arm.rec?.lang;
+    const bucket = byLanguage[code];
+    if (!bucket) continue;
+    bucket.total += 1;
+    if (arm.status === "pass") bucket.pass += 1;
+    else bucket.fail += 1;
+  }
+  for (const bucket of Object.values(byLanguage)) {
+    bucket.passRate = passRate(bucket.pass, bucket.total);
+  }
+  const overallPass = arms.filter((a) => a.status === "pass").length;
+  return {
+    byLanguage,
+    overall: {
+      pass: overallPass,
+      fail: arms.length - overallPass,
+      total: arms.length,
+      passRate: passRate(overallPass, arms.length),
+    },
+  };
+}
+
+function episodeTaskBreakdown(arms) {
+  const byCase = {};
+  for (const arm of arms) {
+    if (!byCase[arm.caseId]) byCase[arm.caseId] = [];
+    byCase[arm.caseId].push(arm);
+  }
+
+  const episodes = [];
+  for (const caseId of Object.keys(byCase).sort()) {
+    const list = byCase[caseId];
+    const itemMap = {};
+    let itemSource = null;
+    const extractedByArm = [];
+    const canonicalIds = [];
+    const seenIds = new Set();
+    for (const arm of list) {
+      const extracted = extractTasks(arm.rec);
+      itemSource = itemSource || extracted.itemSource;
+      extractedByArm.push(extracted);
+      for (const item of extracted.items) {
+        if (!seenIds.has(item.id)) {
+          seenIds.add(item.id);
+          canonicalIds.push(item.id);
+        }
+      }
+    }
+    list.forEach((arm, idx) => {
+      const extracted = extractedByArm[idx];
+      const byId = Object.fromEntries(
+        extracted.items.map((item) => [item.id, item]),
+      );
+      arm.tasks = canonicalIds.map((id) => {
+        if (byId[id]) return byId[id];
+        return { id, passed: null, label: null, rule: null };
+      });
+      for (const item of arm.tasks) {
+        if (!itemMap[item.id]) {
+          itemMap[item.id] = {
+            id: item.id,
+            pass: 0,
+            fail: 0,
+            unknown: 0,
+            total: 0,
+          };
+        }
+        const bucket = itemMap[item.id];
+        bucket.total += 1;
+        if (item.passed === true) bucket.pass += 1;
+        else if (item.passed === false) bucket.fail += 1;
+        else bucket.unknown += 1;
+      }
+    });
+    const episodePass = list.filter((a) => a.status === "pass").length;
+    const items = Object.values(itemMap)
+      .sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }))
+      .map((item) => ({
+        ...item,
+        passRate: passRate(item.pass, item.total),
+      }));
+    episodes.push({
+      baseCaseId: caseId,
+      title: EPISODE_TITLES[caseId] || caseId,
+      group: groupFor(caseId),
+      armCount: list.length,
+      episodePass,
+      episodeFail: list.length - episodePass,
+      episodeTotal: list.length,
+      episodePassRate: passRate(episodePass, list.length),
+      itemSource,
+      items,
+      arms: list.map((arm) => ({
+        caseId: `${arm.caseId}/${arm.condition}`,
+        lang: langCodeFromCondition(arm.condition),
+        success: arm.status === "pass",
+        record: arm.fileName,
+        tasks: (arm.tasks || []).map((t) => ({
+          id: t.id,
+          passed: t.passed,
+          label: t.label,
+        })),
+      })),
+    });
+  }
+  return { episodes };
 }
 
 function readJson(p) {
@@ -121,7 +445,13 @@ function sourceAvailable() {
 }
 
 function listFocusRecords() {
-  const listing = git(["ls-tree", "-r", "--name-only", SOURCE_COMMIT, "results"]);
+  const listing = git([
+    "ls-tree",
+    "-r",
+    "--name-only",
+    SOURCE_COMMIT,
+    "results",
+  ]);
   const records = [];
   for (const line of listing.split(/\r?\n/)) {
     const rel = line.trim().replace(/\\/g, "/");
@@ -150,7 +480,9 @@ function loadRecord(gitPath) {
   if (fs.existsSync(cachePath)) {
     return readJson(cachePath);
   }
-  const raw = git(["show", `${SOURCE_COMMIT}:${gitPath}`], { encoding: "buffer" });
+  const raw = git(["show", `${SOURCE_COMMIT}:${gitPath}`], {
+    encoding: "buffer",
+  });
   fs.mkdirSync(path.dirname(cachePath), { recursive: true });
   fs.writeFileSync(cachePath, raw);
   return JSON.parse(raw.toString("utf8"));
@@ -178,7 +510,11 @@ function humanizeCheck(name, detail) {
   const n = name || "check";
   const d = detail || "";
   const dl = d.toLowerCase();
-  if (d.includes("roles=[]") || d.includes("'role': False") || d.includes('"role": False')) {
+  if (
+    d.includes("roles=[]") ||
+    d.includes("'role': False") ||
+    d.includes('"role": False')
+  ) {
     return `Failed ${n}: required role was never assigned (roles empty).`;
   }
   if (d.includes("enrol=None") && dl.includes("role")) {
@@ -219,7 +555,9 @@ function humanizeCheck(name, detail) {
 function oneLineFromChecks(checks) {
   const fails = (checks || []).filter((c) => c.passed === false);
   if (!fails.length) {
-    const noneFails = (checks || []).filter((c) => c.passed == null && c.detail);
+    const noneFails = (checks || []).filter(
+      (c) => c.passed == null && c.detail,
+    );
     if (noneFails.length) {
       return humanizeCheck(noneFails[0].name, noneFails[0].detail);
     }
@@ -228,7 +566,8 @@ function oneLineFromChecks(checks) {
   const first = humanizeCheck(fails[0].name, fails[0].detail);
   const extra = fails.length - 1;
   if (extra <= 0) return first;
-  if (first.endsWith(".")) return `${first.slice(0, -1)} (+${extra} more failed checks).`;
+  if (first.endsWith("."))
+    return `${first.slice(0, -1)} (+${extra} more failed checks).`;
   return `${first} (+${extra} more).`;
 }
 
@@ -241,6 +580,11 @@ function agentReason(rec) {
 }
 
 function systemReason(rec) {
+  const shutdown = rec?.metrics?.shutdown;
+  if (shutdown?.detail) {
+    const detail = String(shutdown.detail).replace(/\s+/g, " ").slice(0, 180);
+    return `System failure: ${shutdown.reason || "runner error"} — ${detail}`;
+  }
   if (rec?.run_success === false) {
     return "System failure: agent run did not complete successfully (run_success=false).";
   }
@@ -290,7 +634,20 @@ function main() {
   fs.mkdirSync(OUT, { recursive: true });
 
   const arms = records.map((meta) => {
-    const rec = loadRecord(meta.gitPath);
+    const overlayName =
+      OVERNIGHT_OVERLAYS[overlayKey(meta.caseId, meta.condition)];
+    let rec;
+    if (overlayName) {
+      rec = loadOvernightRecord(meta.caseId, overlayName);
+      const parsed = parseRecordName(overlayName);
+      meta.fileName = overlayName;
+      meta.condition = parsed.condition;
+      meta.timestamp = parsed.timestamp;
+      meta.runHash = parsed.runHash;
+      meta.record = `${meta.caseId}/${overlayName}`;
+    } else {
+      rec = loadRecord(meta.gitPath);
+    }
     if (rec.model !== EXPECTED_MODEL) {
       throw new Error(
         `${meta.record} model is ${rec.model}, expected ${EXPECTED_MODEL}`,
@@ -323,6 +680,9 @@ function main() {
       failed_checks: failedChecks,
     };
   });
+
+  const langs = languageBreakdown(arms);
+  const tasks = episodeTaskBreakdown(arms);
 
   const byGroup = Object.fromEntries(GROUP_META.map((g) => [g.id, []]));
   for (const arm of arms) {
@@ -417,6 +777,13 @@ function main() {
         outcomeScore: rec?.outcome?.score ?? null,
         record: arm.fileName,
         runHash: arm.runHash,
+        tasks: (arm.tasks || []).map((t) => ({
+          id: t.id,
+          passed: t.passed,
+          label: t.label,
+        })),
+        taskPass: (arm.tasks || []).filter((t) => t.passed === true).length,
+        taskTotal: (arm.tasks || []).length,
       });
     }
 
@@ -451,27 +818,44 @@ function main() {
   const v3 = byGroup.V3 || [];
   const v32 = byGroup["V3.2"] || [];
   const v36 = byGroup["V3.6"] || [];
-  const v3Pass = [...v3, ...v32, ...v36].filter((a) => a.status === "pass").length;
+  const v3Pass = [...v3, ...v32, ...v36].filter(
+    (a) => a.status === "pass",
+  ).length;
   const v3Fail = v3.length + v32.length + v36.length - v3Pass;
+  const langLine = LANG_ORDER.map((code) => {
+    const bucket = langs.byLanguage[code];
+    return `${bucket.language} ${bucket.pass}/${bucket.total} (${bucket.passRate}%)`;
+  }).join(" · ");
 
   const report = {
     title: "EDU leak-fix · latest",
     blurb:
-      "Opaque Moodle IDs · latest arm per condition · V2/V3 headed suite after seed leak-fix.",
+      "Opaque Moodle IDs · latest arm per condition · V2/V3 headed suite after seed leak-fix, with overnight timeout reruns overlaid.",
     audience:
       "Engineers/researchers — current suite status without opening result folders.",
     resultsHeadline: [
-      `Overall: ${honestPass} pass / ${honestFail} fail of ${totalCases} arms (latest-per-arm).`,
+      `Overall: ${honestPass} pass / ${honestFail} fail of ${totalCases} arms (${passRate}%).`,
+      `Languages: ${langLine}.`,
       `V2: ${v2.filter((a) => a.status === "pass").length} pass / ${v2.filter((a) => a.status !== "pass").length} fail.`,
       `V3 family: ${v3Pass} pass / ${v3Fail} fail (V3 ${v3.length} · V3.2 ${v32.length} · V3.6 ${v36.length}).`,
       `Failure types: ${agentFails} agent · ${systemFails} system.`,
-      `Source: VANTA PR #98 leak-fix commit 4732c41 · results commit ${SOURCE_COMMIT} (197 newest leak-fix JSONs; 86 V2/V3 arms on this card).`,
+      `Source: leak-fix keep set ${SOURCE_COMMIT} plus 14 overnight timeout reruns (timeout 2700s, gpt-6.1-terra headed).`,
     ],
     layers: [
       {
         level: "Overview",
         title: "What this suite is",
-        body: "Headed re-run of every V2/V3 case whose seed files were modified for opaque Moodle IDs. One newest result JSON per arm from the leak-fix keep set. Classic 19 EDU A/B cases stay off this card.",
+        body: "Headed leak-fix suite for every V2/V3 case whose seed files were modified for opaque Moodle IDs. Fourteen timeout arms were rerun overnight at 2700s and replace the matching keep-set records. Classic 19 EDU A/B cases stay off this card.",
+      },
+      {
+        level: "Languages",
+        title: "Pass rates by language",
+        body: "Arabic, English, and Serbian pass percentages are reported separately from the overall run percentage.",
+      },
+      {
+        level: "Tasks",
+        title: "Per-task episode breakdown",
+        body: "Multi-task V2/V3 episodes list pass/fail for each item inside the episode, not only the combined episode verdict. Example: V3 grade desk items i1–i11.",
       },
       {
         level: "Reading fails",
@@ -491,8 +875,7 @@ function main() {
     harness: "openai_direct headed · VANTA-vu-pr leak-fix",
     updatedAt,
     source: `VANTA-vu-pr@${SOURCE_COMMIT}`,
-    worktreeHint:
-      `VANTA-vu-pr · feature/edu-combine-v3-onto-pr90 · 4732c41 leak-fix · ${SOURCE_COMMIT} results`,
+    worktreeHint: `VANTA-vu-pr · feature/edu-combine-v3-onto-pr90 · 4732c41 leak-fix · ${SOURCE_COMMIT} results`,
     languageCount: languages.length,
     totalCases,
     honestPass,
@@ -504,12 +887,26 @@ function main() {
     languages,
     clusters,
     headlineFindings: report.resultsHeadline,
+    languageBreakdown: langs,
     report,
   };
 
-  fs.writeFileSync(path.join(OUT, "index.json"), JSON.stringify(index, null, 2));
-  fs.writeFileSync(path.join(OUT, "fails.json"), JSON.stringify(fails, null, 2));
-  fs.writeFileSync(path.join(OUT, "report.json"), JSON.stringify(report, null, 2));
+  fs.writeFileSync(
+    path.join(OUT, "index.json"),
+    JSON.stringify(index, null, 2),
+  );
+  fs.writeFileSync(
+    path.join(OUT, "fails.json"),
+    JSON.stringify(fails, null, 2),
+  );
+  fs.writeFileSync(
+    path.join(OUT, "report.json"),
+    JSON.stringify(report, null, 2),
+  );
+  fs.writeFileSync(
+    path.join(OUT, "tasks.json"),
+    JSON.stringify(tasks, null, 2),
+  );
   for (const [condition, detail] of Object.entries(detailFiles)) {
     fs.writeFileSync(
       path.join(OUT, `${condition}.json`),
@@ -543,6 +940,8 @@ function main() {
         honestFail,
         systemFails,
         agentFails,
+        languageBreakdown: langs,
+        overnightOverlays: Object.keys(OVERNIGHT_OVERLAYS).length,
         out: OUT,
         previousCommitted: fs.existsSync(committedIndex),
       },

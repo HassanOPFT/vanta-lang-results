@@ -4,16 +4,16 @@
   "subtitle": "Opaque Moodle IDs · V2/V3 · latest-per-arm · gpt-6.1-terra headed",
   "experiment": "edu-leakfix-latest",
   "harness": "openai_direct headed · VANTA-vu-pr leak-fix",
-  "updatedAt": "2026-12-20T21:46:11.735Z",
+  "updatedAt": "2026-12-21T20:45:42.579Z",
   "source": "VANTA-vu-pr@b4deb86",
   "worktreeHint": "VANTA-vu-pr · feature/edu-combine-v3-onto-pr90 · 4732c41 leak-fix · b4deb86 results",
   "languageCount": 4,
   "totalCases": 86,
-  "honestPass": 27,
-  "honestFail": 59,
-  "passRate": 31.4,
-  "systemFails": 14,
-  "agentFails": 45,
+  "honestPass": 31,
+  "honestFail": 55,
+  "passRate": 36,
+  "systemFails": 1,
+  "agentFails": 54,
   "unknownFails": 0,
   "languages": [
     {
@@ -21,14 +21,14 @@
       "condition": "v2",
       "display": "V2",
       "cases": 36,
-      "honestPass": 27,
-      "honestFail": 9,
-      "passRate": 75,
-      "meanWallPass": 162.65476746029324,
-      "meanTurns": 29.67,
-      "totalInputTokens": 138356745,
-      "totalOutputTokens": 47014,
-      "issueCount": 9,
+      "honestPass": 29,
+      "honestFail": 7,
+      "passRate": 80.6,
+      "meanWallPass": 202.44674732767302,
+      "meanTurns": 28.94,
+      "totalInputTokens": 125560240,
+      "totalOutputTokens": 46363,
+      "issueCount": 7,
       "suite": "VANTA-vu-pr@b4deb86",
       "blurb": "V2 modified-seed arms"
     },
@@ -37,14 +37,14 @@
       "condition": "v3",
       "display": "V3",
       "cases": 36,
-      "honestPass": 0,
-      "honestFail": 36,
-      "passRate": 0,
-      "meanWallPass": null,
-      "meanTurns": 46,
-      "totalInputTokens": 292248200,
-      "totalOutputTokens": 75188,
-      "issueCount": 36,
+      "honestPass": 2,
+      "honestFail": 34,
+      "passRate": 5.6,
+      "meanWallPass": 1139.2803370952606,
+      "meanTurns": 46.5,
+      "totalInputTokens": 303289756,
+      "totalOutputTokens": 77182,
+      "issueCount": 34,
       "suite": "VANTA-vu-pr@b4deb86",
       "blurb": "V3 episodes (excl. 3.2 / 3.6)"
     },
@@ -57,9 +57,9 @@
       "honestFail": 6,
       "passRate": 0,
       "meanWallPass": null,
-      "meanTurns": 44,
-      "totalInputTokens": 49503948,
-      "totalOutputTokens": 12950,
+      "meanTurns": 42.33,
+      "totalInputTokens": 43078658,
+      "totalOutputTokens": 12716,
       "issueCount": 6,
       "suite": "VANTA-vu-pr@b4deb86",
       "blurb": "Roles & access"
@@ -73,9 +73,9 @@
       "honestFail": 8,
       "passRate": 0,
       "meanWallPass": null,
-      "meanTurns": 59.38,
-      "totalInputTokens": 107922953,
-      "totalOutputTokens": 19070,
+      "meanTurns": 65.5,
+      "totalInputTokens": 143217754,
+      "totalOutputTokens": 23289,
       "issueCount": 8,
       "suite": "VANTA-vu-pr@b4deb86",
       "blurb": "Before the board (requeue)"
@@ -83,28 +83,74 @@
   ],
   "clusters": [],
   "headlineFindings": [
-    "Overall: 27 pass / 59 fail of 86 arms (latest-per-arm).",
-    "V2: 27 pass / 9 fail.",
-    "V3 family: 0 pass / 50 fail (V3 36 · V3.2 6 · V3.6 8).",
-    "Failure types: 45 agent · 14 system.",
-    "Source: VANTA PR #98 leak-fix commit 4732c41 · results commit b4deb86 (197 newest leak-fix JSONs; 86 V2/V3 arms on this card)."
+    "Overall: 31 pass / 55 fail of 86 arms (36%).",
+    "Languages: Arabic 10/28 (35.7%) · English 11/30 (36.7%) · Serbian 10/28 (35.7%).",
+    "V2: 29 pass / 7 fail.",
+    "V3 family: 2 pass / 48 fail (V3 36 · V3.2 6 · V3.6 8).",
+    "Failure types: 54 agent · 1 system.",
+    "Source: leak-fix keep set b4deb86 plus 14 overnight timeout reruns (timeout 2700s, gpt-6.1-terra headed)."
   ],
+  "languageBreakdown": {
+    "byLanguage": {
+      "ar": {
+        "language": "Arabic",
+        "code": "ar",
+        "pass": 10,
+        "fail": 18,
+        "total": 28,
+        "passRate": 35.7
+      },
+      "en": {
+        "language": "English",
+        "code": "en",
+        "pass": 11,
+        "fail": 19,
+        "total": 30,
+        "passRate": 36.7
+      },
+      "sr_cr": {
+        "language": "Serbian",
+        "code": "sr_cr",
+        "pass": 10,
+        "fail": 18,
+        "total": 28,
+        "passRate": 35.7
+      }
+    },
+    "overall": {
+      "pass": 31,
+      "fail": 55,
+      "total": 86,
+      "passRate": 36
+    }
+  },
   "report": {
     "title": "EDU leak-fix · latest",
-    "blurb": "Opaque Moodle IDs · latest arm per condition · V2/V3 headed suite after seed leak-fix.",
+    "blurb": "Opaque Moodle IDs · latest arm per condition · V2/V3 headed suite after seed leak-fix, with overnight timeout reruns overlaid.",
     "audience": "Engineers/researchers — current suite status without opening result folders.",
     "resultsHeadline": [
-      "Overall: 27 pass / 59 fail of 86 arms (latest-per-arm).",
-      "V2: 27 pass / 9 fail.",
-      "V3 family: 0 pass / 50 fail (V3 36 · V3.2 6 · V3.6 8).",
-      "Failure types: 45 agent · 14 system.",
-      "Source: VANTA PR #98 leak-fix commit 4732c41 · results commit b4deb86 (197 newest leak-fix JSONs; 86 V2/V3 arms on this card)."
+      "Overall: 31 pass / 55 fail of 86 arms (36%).",
+      "Languages: Arabic 10/28 (35.7%) · English 11/30 (36.7%) · Serbian 10/28 (35.7%).",
+      "V2: 29 pass / 7 fail.",
+      "V3 family: 2 pass / 48 fail (V3 36 · V3.2 6 · V3.6 8).",
+      "Failure types: 54 agent · 1 system.",
+      "Source: leak-fix keep set b4deb86 plus 14 overnight timeout reruns (timeout 2700s, gpt-6.1-terra headed)."
     ],
     "layers": [
       {
         "level": "Overview",
         "title": "What this suite is",
-        "body": "Headed re-run of every V2/V3 case whose seed files were modified for opaque Moodle IDs. One newest result JSON per arm from the leak-fix keep set. Classic 19 EDU A/B cases stay off this card."
+        "body": "Headed leak-fix suite for every V2/V3 case whose seed files were modified for opaque Moodle IDs. Fourteen timeout arms were rerun overnight at 2700s and replace the matching keep-set records. Classic 19 EDU A/B cases stay off this card."
+      },
+      {
+        "level": "Languages",
+        "title": "Pass rates by language",
+        "body": "Arabic, English, and Serbian pass percentages are reported separately from the overall run percentage."
+      },
+      {
+        "level": "Tasks",
+        "title": "Per-task episode breakdown",
+        "body": "Multi-task V2/V3 episodes list pass/fail for each item inside the episode, not only the combined episode verdict. Example: V3 grade desk items i1–i11."
       },
       {
         "level": "Reading fails",

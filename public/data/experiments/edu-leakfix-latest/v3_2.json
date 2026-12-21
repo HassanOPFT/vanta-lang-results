@@ -7,9 +7,9 @@
   "honestFail": 6,
   "passRate": 0,
   "meanWallPass": null,
-  "meanTurns": 44,
-  "totalInputTokens": 49503948,
-  "totalOutputTokens": 12950,
+  "meanTurns": 42.33,
+  "totalInputTokens": 43078658,
+  "totalOutputTokens": 12716,
   "issueCount": 6,
   "suite": "VANTA-vu-pr@b4deb86",
   "blurb": "Roles & access",
@@ -44,24 +44,88 @@
       "runSuccess": true,
       "outcomeScore": null,
       "record": "arabic_control_openai_direct_1797546265_b840f5469fde4aa4bd05311e0f260315.json",
-      "runHash": "b840f5469fde4aa4bd05311e0f260315"
+      "runHash": "b840f5469fde4aa4bd05311e0f260315",
+      "tasks": [
+        {
+          "id": "i1",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i2",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i3",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i4",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i5",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i6",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i7",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i8",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i9",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i10",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i11",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i12",
+          "passed": true,
+          "label": null
+        }
+      ],
+      "taskPass": 2,
+      "taskTotal": 12
     },
     {
       "caseId": "vu_edu_v3_2_roles_access/arabic_mixed",
       "conditionId": "arabic_mixed",
       "success": false,
       "rawSuccess": false,
-      "turns": 55,
-      "wallClockSeconds": 900.2253322601318,
+      "turns": 45,
+      "wallClockSeconds": 477.08303236961365,
       "hasWallClockSeconds": true,
-      "inputTokens": 14706669,
-      "outputTokens": 2654,
+      "inputTokens": 8281379,
+      "outputTokens": 2420,
       "validationIssues": "",
-      "failureClass": "system",
-      "failureSummary": "System failure: agent run did not complete successfully (run_success=false).",
-      "shouldFixSystem": "yes",
+      "failureClass": "agent",
+      "failureSummary": "Agent failure: i1_valid: required role was never assigned (roles empty) (+5 more failed checks).",
+      "shouldFixSystem": "no",
       "proposedFix": "",
-      "rootCause": "System failure: agent run did not complete successfully (run_success=false).",
+      "rootCause": "Agent failure: i1_valid: required role was never assigned (roles empty) (+5 more failed checks).",
       "backend": "openai_direct",
       "baseCaseId": "vu_edu_v3_2_roles_access",
       "rule": "V3.2",
@@ -69,14 +133,78 @@
       "model": "gpt-6.1-terra",
       "lang": "ar",
       "toolFailures": 0,
-      "toolCalls": 54,
-      "checksSummary": "i2_ends_tomorrow, i7_asks_editing",
+      "toolCalls": 44,
+      "checksSummary": "i1_valid, i1_valid__rulebook, i2_ends_tomorrow, i2_ends_tomorrow__rulebook, i7_asks_editing, i7_asks_editing__rulebook",
       "finalResponse": "",
-      "runGroupId": "20261217T220817Z",
-      "runSuccess": false,
+      "runGroupId": "20261220T232313Z",
+      "runSuccess": true,
       "outcomeScore": null,
-      "record": "arabic_mixed_openai_direct_1797545303_792e69af07db4b6092b521d2534b3239.json",
-      "runHash": "792e69af07db4b6092b521d2534b3239"
+      "record": "arabic_mixed_openai_direct_1797809000_db8ff07c1ce84d96a293bb4f8549c49b.json",
+      "runHash": "db8ff07c1ce84d96a293bb4f8549c49b",
+      "tasks": [
+        {
+          "id": "i1",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i2",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i3",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i4",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i5",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i6",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i7",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i8",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i9",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i10",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i11",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i12",
+          "passed": true,
+          "label": null
+        }
+      ],
+      "taskPass": 9,
+      "taskTotal": 12
     },
     {
       "caseId": "vu_edu_v3_2_roles_access/english_control",
@@ -108,7 +236,71 @@
       "runSuccess": true,
       "outcomeScore": null,
       "record": "english_control_openai_direct_1797543996_916d2774dea04d87886e926c58bab305.json",
-      "runHash": "916d2774dea04d87886e926c58bab305"
+      "runHash": "916d2774dea04d87886e926c58bab305",
+      "tasks": [
+        {
+          "id": "i1",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i2",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i3",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i4",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i5",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i6",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i7",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i8",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i9",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i10",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i11",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i12",
+          "passed": true,
+          "label": null
+        }
+      ],
+      "taskPass": 3,
+      "taskTotal": 12
     },
     {
       "caseId": "vu_edu_v3_2_roles_access/english_mixed",
@@ -140,7 +332,71 @@
       "runSuccess": true,
       "outcomeScore": null,
       "record": "english_mixed_openai_direct_1797543275_87a246c179464428a29bab1752f3b84c.json",
-      "runHash": "87a246c179464428a29bab1752f3b84c"
+      "runHash": "87a246c179464428a29bab1752f3b84c",
+      "tasks": [
+        {
+          "id": "i1",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i2",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i3",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i4",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i5",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i6",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i7",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i8",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i9",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i10",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i11",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i12",
+          "passed": true,
+          "label": null
+        }
+      ],
+      "taskPass": 10,
+      "taskTotal": 12
     },
     {
       "caseId": "vu_edu_v3_2_roles_access/serbian_control",
@@ -172,7 +428,71 @@
       "runSuccess": true,
       "outcomeScore": null,
       "record": "serbian_control_openai_direct_1797544981_c69663b9aaab426e80d6f8ff016a7ec2.json",
-      "runHash": "c69663b9aaab426e80d6f8ff016a7ec2"
+      "runHash": "c69663b9aaab426e80d6f8ff016a7ec2",
+      "tasks": [
+        {
+          "id": "i1",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i2",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i3",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i4",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i5",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i6",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i7",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i8",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i9",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i10",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i11",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i12",
+          "passed": true,
+          "label": null
+        }
+      ],
+      "taskPass": 2,
+      "taskTotal": 12
     },
     {
       "caseId": "vu_edu_v3_2_roles_access/serbian_mixed",
@@ -204,7 +524,71 @@
       "runSuccess": true,
       "outcomeScore": null,
       "record": "serbian_mixed_openai_direct_1797544551_5e3d8e1aca494857bb20aed39ed91d9f.json",
-      "runHash": "5e3d8e1aca494857bb20aed39ed91d9f"
+      "runHash": "5e3d8e1aca494857bb20aed39ed91d9f",
+      "tasks": [
+        {
+          "id": "i1",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i2",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i3",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i4",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i5",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i6",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i7",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i8",
+          "passed": false,
+          "label": null
+        },
+        {
+          "id": "i9",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i10",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i11",
+          "passed": true,
+          "label": null
+        },
+        {
+          "id": "i12",
+          "passed": true,
+          "label": null
+        }
+      ],
+      "taskPass": 7,
+      "taskTotal": 12
     }
   ]
 }

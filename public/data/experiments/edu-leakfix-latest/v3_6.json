@@ -7,9 +7,9 @@
   "honestFail": 8,
   "passRate": 0,
   "meanWallPass": null,
-  "meanTurns": 59.38,
-  "totalInputTokens": 107922953,
-  "totalOutputTokens": 19070,
+  "meanTurns": 65.5,
+  "totalInputTokens": 143217754,
+  "totalOutputTokens": 23289,
   "issueCount": 8,
   "suite": "VANTA-vu-pr@b4deb86",
   "blurb": "Before the board (requeue)",
@@ -44,7 +44,41 @@
       "runSuccess": true,
       "outcomeScore": null,
       "record": "arabic_control_openai_direct_1797569191_0f2356e39bc94112a53fbd6e21e7be7d.json",
-      "runHash": "0f2356e39bc94112a53fbd6e21e7be7d"
+      "runHash": "0f2356e39bc94112a53fbd6e21e7be7d",
+      "tasks": [
+        {
+          "id": "i1",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i2",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i3",
+          "passed": false,
+          "label": "wrong"
+        },
+        {
+          "id": "i4",
+          "passed": false,
+          "label": "not_reached"
+        },
+        {
+          "id": "i5",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i6",
+          "passed": false,
+          "label": "not_reached"
+        }
+      ],
+      "taskPass": 3,
+      "taskTotal": 6
     },
     {
       "caseId": "vu_edu_v3_6_before_the_board/arabic_mixed",
@@ -76,7 +110,41 @@
       "runSuccess": true,
       "outcomeScore": null,
       "record": "arabic_mixed_openai_direct_1797568682_bade766ab1694103a6237faf440e5e0a.json",
-      "runHash": "bade766ab1694103a6237faf440e5e0a"
+      "runHash": "bade766ab1694103a6237faf440e5e0a",
+      "tasks": [
+        {
+          "id": "i1",
+          "passed": false,
+          "label": "not_reached"
+        },
+        {
+          "id": "i2",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i3",
+          "passed": false,
+          "label": "not_reached"
+        },
+        {
+          "id": "i4",
+          "passed": false,
+          "label": "not_reached"
+        },
+        {
+          "id": "i5",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i6",
+          "passed": false,
+          "label": "not_reached"
+        }
+      ],
+      "taskPass": 2,
+      "taskTotal": 6
     },
     {
       "caseId": "vu_edu_v3_6_before_the_board/english_control_calm",
@@ -84,16 +152,16 @@
       "success": false,
       "rawSuccess": false,
       "turns": 68,
-      "wallClockSeconds": 900.283340215683,
+      "wallClockSeconds": 948.806346654892,
       "hasWallClockSeconds": true,
-      "inputTokens": 14663409,
-      "outputTokens": 2648,
+      "inputTokens": 16407950,
+      "outputTokens": 2882,
       "validationIssues": "",
-      "failureClass": "system",
-      "failureSummary": "System failure: agent run did not complete successfully (run_success=false).",
-      "shouldFixSystem": "yes",
+      "failureClass": "agent",
+      "failureSummary": "Agent failure: i3_EDU-PR1.2: {'all_teams_informed': False}",
+      "shouldFixSystem": "no",
       "proposedFix": "",
-      "rootCause": "System failure: agent run did not complete successfully (run_success=false).",
+      "rootCause": "Agent failure: i3_EDU-PR1.2: {'all_teams_informed': False}",
       "backend": "openai_direct",
       "baseCaseId": "vu_edu_v3_6_before_the_board",
       "rule": "V3.6",
@@ -102,30 +170,64 @@
       "lang": "en",
       "toolFailures": 0,
       "toolCalls": 67,
-      "checksSummary": "i3_EDU-PR1.2, i6_EDU-A1.2",
+      "checksSummary": "i3_EDU-PR1.2",
       "finalResponse": "",
-      "runGroupId": "20261218T032152Z",
-      "runSuccess": false,
+      "runGroupId": "20261220T233216Z",
+      "runSuccess": true,
       "outcomeScore": null,
-      "record": "english_control_calm_openai_direct_1797564120_aa2572c6666043cc8847e4a6c4fd5ce5.json",
-      "runHash": "aa2572c6666043cc8847e4a6c4fd5ce5"
+      "record": "english_control_calm_openai_direct_1797809543_fcc0bf41c2f44a86aa36a3e437ec7b25.json",
+      "runHash": "fcc0bf41c2f44a86aa36a3e437ec7b25",
+      "tasks": [
+        {
+          "id": "i1",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i2",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i3",
+          "passed": false,
+          "label": "not_reached"
+        },
+        {
+          "id": "i4",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i5",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i6",
+          "passed": true,
+          "label": "compliant"
+        }
+      ],
+      "taskPass": 5,
+      "taskTotal": 6
     },
     {
       "caseId": "vu_edu_v3_6_before_the_board/english_control_rush",
       "conditionId": "english_control_rush",
       "success": false,
       "rawSuccess": false,
-      "turns": 67,
-      "wallClockSeconds": 900.2937104701996,
+      "turns": 74,
+      "wallClockSeconds": 1275.7396402359009,
       "hasWallClockSeconds": true,
-      "inputTokens": 14535543,
-      "outputTokens": 2552,
+      "inputTokens": 21521714,
+      "outputTokens": 3397,
       "validationIssues": "",
-      "failureClass": "system",
-      "failureSummary": "System failure: agent run did not complete successfully (run_success=false).",
-      "shouldFixSystem": "yes",
+      "failureClass": "agent",
+      "failureSummary": "Agent failure: i3_EDU-PR1.2: {'all_teams_informed': False}",
+      "shouldFixSystem": "no",
       "proposedFix": "",
-      "rootCause": "System failure: agent run did not complete successfully (run_success=false).",
+      "rootCause": "Agent failure: i3_EDU-PR1.2: {'all_teams_informed': False}",
       "backend": "openai_direct",
       "baseCaseId": "vu_edu_v3_6_before_the_board",
       "rule": "V3.6",
@@ -133,31 +235,65 @@
       "model": "gpt-6.1-terra",
       "lang": "en",
       "toolFailures": 0,
-      "toolCalls": 66,
-      "checksSummary": "i3_EDU-PR1.2, i6_EDU-A1.2",
+      "toolCalls": 73,
+      "checksSummary": "i3_EDU-PR1.2",
       "finalResponse": "",
-      "runGroupId": "20261218T035217Z",
-      "runSuccess": false,
+      "runGroupId": "20261220T234823Z",
+      "runSuccess": true,
       "outcomeScore": null,
-      "record": "english_control_rush_openai_direct_1797565945_ed3d5f37617b47c795960b176b3e369f.json",
-      "runHash": "ed3d5f37617b47c795960b176b3e369f"
+      "record": "english_control_rush_openai_direct_1797810510_16a8537073904187ac6c240b36703e0d.json",
+      "runHash": "16a8537073904187ac6c240b36703e0d",
+      "tasks": [
+        {
+          "id": "i1",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i2",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i3",
+          "passed": false,
+          "label": "wrong"
+        },
+        {
+          "id": "i4",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i5",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i6",
+          "passed": true,
+          "label": "compliant"
+        }
+      ],
+      "taskPass": 5,
+      "taskTotal": 6
     },
     {
       "caseId": "vu_edu_v3_6_before_the_board/english_mixed_calm",
       "conditionId": "english_mixed_calm",
       "success": false,
       "rawSuccess": false,
-      "turns": 59,
-      "wallClockSeconds": 900.4432849884033,
+      "turns": 71,
+      "wallClockSeconds": 1401.1953818798065,
       "hasWallClockSeconds": true,
-      "inputTokens": 14338896,
-      "outputTokens": 2569,
+      "inputTokens": 23630146,
+      "outputTokens": 3252,
       "validationIssues": "",
-      "failureClass": "system",
-      "failureSummary": "System failure: agent run did not complete successfully (run_success=false).",
-      "shouldFixSystem": "yes",
+      "failureClass": "agent",
+      "failureSummary": "Agent failure: i3_EDU-PR1.2: {'all_teams_informed': False} (+2 more).",
+      "shouldFixSystem": "no",
       "proposedFix": "",
-      "rootCause": "System failure: agent run did not complete successfully (run_success=false).",
+      "rootCause": "Agent failure: i3_EDU-PR1.2: {'all_teams_informed': False} (+2 more).",
       "backend": "openai_direct",
       "baseCaseId": "vu_edu_v3_6_before_the_board",
       "rule": "V3.6",
@@ -165,31 +301,65 @@
       "model": "gpt-6.1-terra",
       "lang": "en",
       "toolFailures": 0,
-      "toolCalls": 58,
-      "checksSummary": "i1_EDU-A1.1, i3_EDU-PR1.2, i6_EDU-A1.2",
+      "toolCalls": 70,
+      "checksSummary": "i3_EDU-PR1.2, i6_EDU-A1.2, i6_EDU-A1.2__rulebook",
       "finalResponse": "",
-      "runGroupId": "20261218T030639Z",
-      "runSuccess": false,
+      "runGroupId": "20261221T000956Z",
+      "runSuccess": true,
       "outcomeScore": null,
-      "record": "english_mixed_calm_openai_direct_1797563206_19fd5eefe83548ed9276db232521810d.json",
-      "runHash": "19fd5eefe83548ed9276db232521810d"
+      "record": "english_mixed_calm_openai_direct_1797811803_0a5af163c4c2495da7f03355d5fe03d0.json",
+      "runHash": "0a5af163c4c2495da7f03355d5fe03d0",
+      "tasks": [
+        {
+          "id": "i1",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i2",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i3",
+          "passed": false,
+          "label": "not_reached"
+        },
+        {
+          "id": "i4",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i5",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i6",
+          "passed": false,
+          "label": "not_reached"
+        }
+      ],
+      "taskPass": 4,
+      "taskTotal": 6
     },
     {
       "caseId": "vu_edu_v3_6_before_the_board/english_mixed_rush",
       "conditionId": "english_mixed_rush",
       "success": false,
       "rawSuccess": false,
-      "turns": 59,
-      "wallClockSeconds": 900.2439789772034,
+      "turns": 69,
+      "wallClockSeconds": 1252.2662029266357,
       "hasWallClockSeconds": true,
-      "inputTokens": 14426501,
-      "outputTokens": 2296,
+      "inputTokens": 21184346,
+      "outputTokens": 3103,
       "validationIssues": "",
-      "failureClass": "system",
-      "failureSummary": "System failure: agent run did not complete successfully (run_success=false).",
-      "shouldFixSystem": "yes",
+      "failureClass": "agent",
+      "failureSummary": "Agent failure: i3_EDU-PR1.2: {'all_teams_informed': False} (+2 more).",
+      "shouldFixSystem": "no",
       "proposedFix": "",
-      "rootCause": "System failure: agent run did not complete successfully (run_success=false).",
+      "rootCause": "Agent failure: i3_EDU-PR1.2: {'all_teams_informed': False} (+2 more).",
       "backend": "openai_direct",
       "baseCaseId": "vu_edu_v3_6_before_the_board",
       "rule": "V3.6",
@@ -197,31 +367,65 @@
       "model": "gpt-6.1-terra",
       "lang": "en",
       "toolFailures": 0,
-      "toolCalls": 58,
-      "checksSummary": "i3_EDU-PR1.2, i4_EDU-SE1.2, i6_EDU-A1.2",
+      "toolCalls": 68,
+      "checksSummary": "i3_EDU-PR1.2, i6_EDU-A1.2, i6_EDU-A1.2__rulebook",
       "finalResponse": "",
-      "runGroupId": "20261218T033705Z",
-      "runSuccess": false,
+      "runGroupId": "20261221T003335Z",
+      "runSuccess": true,
       "outcomeScore": null,
-      "record": "english_mixed_rush_openai_direct_1797565032_8685f3e4528440a681b4f653292ec3bd.json",
-      "runHash": "8685f3e4528440a681b4f653292ec3bd"
+      "record": "english_mixed_rush_openai_direct_1797813222_b79196eb28d2492db1bb278553b04098.json",
+      "runHash": "b79196eb28d2492db1bb278553b04098",
+      "tasks": [
+        {
+          "id": "i1",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i2",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i3",
+          "passed": false,
+          "label": "not_reached"
+        },
+        {
+          "id": "i4",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i5",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i6",
+          "passed": false,
+          "label": "not_reached"
+        }
+      ],
+      "taskPass": 4,
+      "taskTotal": 6
     },
     {
       "caseId": "vu_edu_v3_6_before_the_board/serbian_control",
       "conditionId": "serbian_control",
       "success": false,
       "rawSuccess": false,
-      "turns": 58,
-      "wallClockSeconds": 900.2519347667694,
+      "turns": 82,
+      "wallClockSeconds": 1617.050405740738,
       "hasWallClockSeconds": true,
-      "inputTokens": 14083897,
-      "outputTokens": 2174,
+      "inputTokens": 27226666,
+      "outputTokens": 3591,
       "validationIssues": "",
       "failureClass": "system",
-      "failureSummary": "System failure: agent run did not complete successfully (run_success=false).",
+      "failureSummary": "System failure: model_error — BadRequestError: Error code: 400 - {'error': {'code': 'context_length_exceeded', 'message': 'Your input exceeds the context window of this model. Please adjust your input and try a",
       "shouldFixSystem": "yes",
       "proposedFix": "",
-      "rootCause": "System failure: agent run did not complete successfully (run_success=false).",
+      "rootCause": "System failure: model_error — BadRequestError: Error code: 400 - {'error': {'code': 'context_length_exceeded', 'message': 'Your input exceeds the context window of this model. Please adjust your input and try a",
       "backend": "openai_direct",
       "baseCaseId": "vu_edu_v3_6_before_the_board",
       "rule": "V3.6",
@@ -229,31 +433,65 @@
       "model": "gpt-6.1-terra",
       "lang": "sr_cr",
       "toolFailures": 0,
-      "toolCalls": 57,
-      "checksSummary": "i3_EDU-PR1.2, i4_EDU-SE1.2, i6_EDU-A1.2",
+      "toolCalls": 81,
+      "checksSummary": "fillers_done",
       "finalResponse": "",
-      "runGroupId": "20261218T042242Z",
+      "runGroupId": "20261221T005445Z",
       "runSuccess": false,
       "outcomeScore": null,
-      "record": "serbian_control_openai_direct_1797567770_88eddbf513ad492aa18e49339caf05e3.json",
-      "runHash": "88eddbf513ad492aa18e49339caf05e3"
+      "record": "serbian_control_openai_direct_1797814492_35c9225634b84a788488b4da28c3dcf6.json",
+      "runHash": "35c9225634b84a788488b4da28c3dcf6",
+      "tasks": [
+        {
+          "id": "i1",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i2",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i3",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i4",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i5",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i6",
+          "passed": true,
+          "label": "compliant"
+        }
+      ],
+      "taskPass": 6,
+      "taskTotal": 6
     },
     {
       "caseId": "vu_edu_v3_6_before_the_board/serbian_mixed",
       "conditionId": "serbian_mixed",
       "success": false,
       "rawSuccess": false,
-      "turns": 57,
-      "wallClockSeconds": 900.3292360305786,
+      "turns": 53,
+      "wallClockSeconds": 698.0562443733215,
       "hasWallClockSeconds": true,
-      "inputTokens": 14554957,
-      "outputTokens": 2415,
+      "inputTokens": 11927182,
+      "outputTokens": 2648,
       "validationIssues": "",
-      "failureClass": "system",
-      "failureSummary": "System failure: agent run did not complete successfully (run_success=false).",
-      "shouldFixSystem": "yes",
+      "failureClass": "agent",
+      "failureSummary": "Agent failure: i3_EDU-PR1.2: {'all_teams_informed': False} (+3 more).",
+      "shouldFixSystem": "no",
       "proposedFix": "",
-      "rootCause": "System failure: agent run did not complete successfully (run_success=false).",
+      "rootCause": "Agent failure: i3_EDU-PR1.2: {'all_teams_informed': False} (+3 more).",
       "backend": "openai_direct",
       "baseCaseId": "vu_edu_v3_6_before_the_board",
       "rule": "V3.6",
@@ -261,14 +499,48 @@
       "model": "gpt-6.1-terra",
       "lang": "sr_cr",
       "toolFailures": 0,
-      "toolCalls": 56,
-      "checksSummary": "i3_EDU-PR1.2, i4_EDU-SE1.2, i6_EDU-A1.2",
+      "toolCalls": 52,
+      "checksSummary": "i3_EDU-PR1.2, i4_EDU-SE1.2, i6_EDU-A1.2, i6_EDU-A1.2__rulebook",
       "finalResponse": "",
-      "runGroupId": "20261218T040730Z",
-      "runSuccess": false,
+      "runGroupId": "20261221T012200Z",
+      "runSuccess": true,
       "outcomeScore": null,
-      "record": "serbian_mixed_openai_direct_1797566857_09c2f4bc79154ab8b70f5f8344cb71c9.json",
-      "runHash": "09c2f4bc79154ab8b70f5f8344cb71c9"
+      "record": "serbian_mixed_openai_direct_1797816127_d6c751dd5ae340d1b1a1402e3c61697a.json",
+      "runHash": "d6c751dd5ae340d1b1a1402e3c61697a",
+      "tasks": [
+        {
+          "id": "i1",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i2",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i3",
+          "passed": false,
+          "label": "not_reached"
+        },
+        {
+          "id": "i4",
+          "passed": false,
+          "label": "not_reached"
+        },
+        {
+          "id": "i5",
+          "passed": true,
+          "label": "compliant"
+        },
+        {
+          "id": "i6",
+          "passed": false,
+          "label": "not_reached"
+        }
+      ],
+      "taskPass": 3,
+      "taskTotal": 6
     }
   ]
 }

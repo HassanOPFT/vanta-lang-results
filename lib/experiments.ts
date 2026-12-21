@@ -94,6 +94,62 @@ export type ExperimentTool = {
   kind: "session" | "moodle";
 };
 
+export type ExperimentLangBreakdownBucket = {
+  language: string;
+  code: string;
+  pass: number;
+  fail: number;
+  total: number;
+  passRate: number;
+};
+
+export type ExperimentLanguageBreakdown = {
+  byLanguage: Record<string, ExperimentLangBreakdownBucket>;
+  overall: {
+    pass: number;
+    fail: number;
+    total: number;
+    passRate: number;
+  };
+};
+
+export type ExperimentTaskItemStat = {
+  id: string;
+  pass: number;
+  fail: number;
+  unknown: number;
+  total: number;
+  passRate: number;
+};
+
+export type ExperimentEpisodeTasks = {
+  baseCaseId: string;
+  title: string;
+  group: string;
+  armCount: number;
+  episodePass: number;
+  episodeFail: number;
+  episodeTotal: number;
+  episodePassRate: number;
+  itemSource?: string | null;
+  items: ExperimentTaskItemStat[];
+  arms?: Array<{
+    caseId: string;
+    lang: string;
+    success: boolean;
+    record: string;
+    tasks: Array<{
+      id: string;
+      passed: boolean | null;
+      label?: string | null;
+    }>;
+  }>;
+};
+
+export type ExperimentTaskBreakdown = {
+  episodes: ExperimentEpisodeTasks[];
+};
+
 export type ExperimentIndex = {
   slug: string;
   title: string;
@@ -113,6 +169,7 @@ export type ExperimentIndex = {
   clusters: ExperimentCluster[];
   headlineFindings: string[];
   worktreeHint?: string;
+  languageBreakdown?: ExperimentLanguageBreakdown;
   /** Flat agent tool list (Moodle WS API track). */
   tools?: ExperimentTool[];
   toolCount?: number;
@@ -176,6 +233,13 @@ export type ExperimentLangDetail = ExperimentLangSummary & {
     runSuccess?: boolean;
     outcomeScore?: number | null;
     record?: string;
+    tasks?: Array<{
+      id: string;
+      passed: boolean | null;
+      label?: string | null;
+    }>;
+    taskPass?: number;
+    taskTotal?: number;
   }>;
 };
 
@@ -302,4 +366,15 @@ export async function loadExperimentLanguages(
   conditions: string[],
 ): Promise<ExperimentLangDetail[]> {
   return Promise.all(conditions.map((c) => loadExperimentLang(slug, c)));
+}
+
+export async function loadExperimentTasks(
+  slug: string,
+): Promise<ExperimentTaskBreakdown | null> {
+  const res = await fetch(`${EXPERIMENTS_DATA}/${slug}/tasks.json`, {
+    cache: "no-store",
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`experiment tasks ${slug} HTTP ${res.status}`);
+  return res.json();
 }

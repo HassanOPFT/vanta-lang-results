@@ -14,9 +14,11 @@ import {
   loadExperiment,
   loadExperimentFails,
   loadExperimentLanguages,
+  loadExperimentTasks,
   toLanguageDetail,
   type ExperimentFail,
   type ExperimentIndex,
+  type ExperimentTaskBreakdown,
 } from "@/lib/experiments";
 import {
   formatPercent,
@@ -39,6 +41,7 @@ export default function ExperimentDetailPage() {
   const [index, setIndex] = useState<ExperimentIndex | null>(null);
   const [details, setDetails] = useState<LanguageDetail[]>([]);
   const [fails, setFails] = useState<ExperimentFail[]>([]);
+  const [tasks, setTasks] = useState<ExperimentTaskBreakdown | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [failFilter, setFailFilter] = useState<"all" | "system" | "agent">(
     "all",
@@ -58,13 +61,15 @@ export default function ExperimentDetailPage() {
             slug,
             idx.languages.map((l) => l.condition),
           ),
+          loadExperimentTasks(slug),
         ]);
       })
       .then((payload) => {
         if (cancelled || !payload) return;
-        const [f, langs] = payload;
+        const [f, langs, taskBreakdown] = payload;
         setFails(f);
         setDetails(langs.map(toLanguageDetail));
+        setTasks(taskBreakdown);
       })
       .catch((err: Error) => {
         if (!cancelled) setError(err.message);
@@ -145,7 +150,99 @@ export default function ExperimentDetailPage() {
         />
       </section>
 
+      {index.languageBreakdown ? (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-lg font-semibold text-foreground">
+            Pass rate by language
+          </h2>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {(["ar", "en", "sr_cr"] as const).map((code) => {
+              const bucket = index.languageBreakdown?.byLanguage[code];
+              if (!bucket) return null;
+              return (
+                <StatCard
+                  key={code}
+                  label={bucket.language}
+                  value={formatPercent(bucket.passRate)}
+                  hint={`${bucket.pass}/${bucket.total} pass`}
+                />
+              );
+            })}
+            <StatCard
+              label="Overall"
+              value={formatPercent(index.languageBreakdown.overall.passRate)}
+              hint={`${index.languageBreakdown.overall.pass}/${index.languageBreakdown.overall.total} pass`}
+            />
+          </div>
+        </section>
+      ) : null}
+
       {index.report ? <ExperimentReportView report={index.report} /> : null}
+
+      {tasks?.episodes?.length ? (
+        <CollapsibleSection
+          title="Per-task episode breakdown"
+          description="Each V2/V3 item scored separately from the combined episode verdict"
+          defaultOpen
+        >
+          <div className="flex flex-col gap-4">
+            {tasks.episodes.map((episode) => (
+              <div
+                key={episode.baseCaseId}
+                className="rounded-lg border border-separator bg-surface/70 p-3"
+              >
+                <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+                  <div>
+                    <p className="font-semibold text-foreground">
+                      {episode.title}
+                    </p>
+                    <p className="font-mono text-xs text-muted">
+                      {episode.baseCaseId}
+                    </p>
+                  </div>
+                  <Chip size="sm" variant="soft">
+                    episode {episode.episodePass}/{episode.episodeTotal} ·{" "}
+                    {formatPercent(episode.episodePassRate)}
+                  </Chip>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="min-w-full text-left text-xs">
+                    <thead className="text-muted">
+                      <tr>
+                        <th className="py-1 pr-3 font-medium">Task</th>
+                        <th className="py-1 pr-3 font-medium">Pass</th>
+                        <th className="py-1 pr-3 font-medium">Fail</th>
+                        <th className="py-1 pr-3 font-medium">Unknown</th>
+                        <th className="py-1 font-medium">Rate</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {episode.items.map((item) => (
+                        <tr
+                          key={`${episode.baseCaseId}-${item.id}`}
+                          className="border-t border-separator/70"
+                        >
+                          <td className="py-1 pr-3 font-mono text-foreground">
+                            {item.id}
+                          </td>
+                          <td className="py-1 pr-3 tabular-nums">{item.pass}</td>
+                          <td className="py-1 pr-3 tabular-nums">{item.fail}</td>
+                          <td className="py-1 pr-3 tabular-nums">
+                            {item.unknown}
+                          </td>
+                          <td className="py-1 tabular-nums">
+                            {formatPercent(item.passRate)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ))}
+          </div>
+        </CollapsibleSection>
+      ) : null}
 
       <CollapsibleSection
         title={`Failures (${visibleFails.length || index.honestFail})`}
