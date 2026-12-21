@@ -5,8 +5,9 @@
   "resultsHeadline": [
     "Overall: 31 pass / 55 fail of 86 arms (36%).",
     "Languages: Arabic 10/28 (35.7%) · English 11/30 (36.7%) · Serbian 10/28 (35.7%).",
-    "V2: 29 pass / 7 fail.",
-    "V3 family: 2 pass / 48 fail (V3 36 · V3.2 6 · V3.6 8).",
+    "19-rules: 85/111 (76.6%). Arabic 29/37 (78.4%), English 27/37 (73.0%), Serbian 29/37 (78.4%).",
+    "V2: 29/36 (80.6%). Arabic 9/12 (75.0%), English 11/12 (91.7%), Serbian 9/12 (75.0%).",
+    "V3: 2/50 (4.0%). Arabic 1/16 (6.2%), English 0/18 (0.0%), Serbian 1/16 (6.2%).",
     "Failure types: 55 agent · 0 system.",
     "Overnight reruns after the Serbian control replacement: 4/14 (28.6%). Arabic 3/5 (60%), English 0/5 (0%), Serbian 1/4 (25%).",
     "Before-the-board Serbian control rerun: fail. Peak input 298,469 tokens. The 25% trim did not fire. Completed in about 262 seconds. Four tasks unreached.",
@@ -16,7 +17,7 @@
     {
       "level": "Overview",
       "title": "What this suite is",
-      "body": "Headed leak-fix suite for every V2/V3 case whose seed files were modified for opaque Moodle IDs. Fourteen timeout arms were rerun overnight at 2700s and replace the matching keep-set records. Before-the-board Serbian control was replaced again by the completed 25% trim rerun. Classic 19 EDU A/B cases stay off this card."
+      "body": "Headed leak-fix suite for every V2/V3 case whose seed files were modified for opaque Moodle IDs. Fourteen timeout arms were rerun overnight at 2700s and replace the matching keep-set records. Before-the-board Serbian control was replaced again by the completed 25% trim rerun. The headlines also report the separate 19-rules, V2, and V3 group rates. Classic arm rows stay off this card."
     },
     {
       "level": "Languages",
