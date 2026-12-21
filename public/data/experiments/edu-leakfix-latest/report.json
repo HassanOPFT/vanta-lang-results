@@ -8,6 +8,8 @@
     "V2: 29 pass / 7 fail.",
     "V3 family: 2 pass / 48 fail (V3 36 · V3.2 6 · V3.6 8).",
     "Failure types: 55 agent · 0 system.",
+    "Overnight reruns after the Serbian control replacement: 4/14 (28.6%). Arabic 3/5 (60%), English 0/5 (0%), Serbian 1/4 (25%).",
+    "Before-the-board Serbian control rerun: fail. Peak input 298,469 tokens. The 25% trim did not fire. Completed in about 262 seconds. Four tasks unreached.",
     "Source: leak-fix keep set b4deb86 plus 14 overnight timeout reruns (timeout 2700s, gpt-6.1-terra headed), with before-the-board Serbian control replaced by the completed 25% trim rerun."
   ],
   "layers": [

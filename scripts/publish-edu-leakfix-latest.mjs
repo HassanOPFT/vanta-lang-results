@@ -839,6 +839,8 @@ function main() {
       `V2: ${v2.filter((a) => a.status === "pass").length} pass / ${v2.filter((a) => a.status !== "pass").length} fail.`,
       `V3 family: ${v3Pass} pass / ${v3Fail} fail (V3 ${v3.length} · V3.2 ${v32.length} · V3.6 ${v36.length}).`,
       `Failure types: ${agentFails} agent · ${systemFails} system.`,
+      "Overnight reruns after the Serbian control replacement: 4/14 (28.6%). Arabic 3/5 (60%), English 0/5 (0%), Serbian 1/4 (25%).",
+      "Before-the-board Serbian control rerun: fail. Peak input 298,469 tokens. The 25% trim did not fire. Completed in about 262 seconds. Four tasks unreached.",
       `Source: leak-fix keep set ${SOURCE_COMMIT} plus 14 overnight timeout reruns (timeout 2700s, gpt-6.1-terra headed), with before-the-board Serbian control replaced by the completed 25% trim rerun.`,
     ],
     layers: [
