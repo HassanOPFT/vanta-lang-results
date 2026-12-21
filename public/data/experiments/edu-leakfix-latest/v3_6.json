@@ -7,9 +7,9 @@
   "honestFail": 8,
   "passRate": 0,
   "meanWallPass": null,
-  "meanTurns": 65.5,
-  "totalInputTokens": 143217754,
-  "totalOutputTokens": 23289,
+  "meanTurns": 60,
+  "totalInputTokens": 120661289,
+  "totalOutputTokens": 21291,
   "issueCount": 8,
   "suite": "VANTA-vu-pr@b4deb86",
   "blurb": "Before the board (requeue)",
@@ -415,17 +415,17 @@
       "conditionId": "serbian_control",
       "success": false,
       "rawSuccess": false,
-      "turns": 82,
-      "wallClockSeconds": 1617.050405740738,
+      "turns": 38,
+      "wallClockSeconds": 262.15543508529663,
       "hasWallClockSeconds": true,
-      "inputTokens": 27226666,
-      "outputTokens": 3591,
+      "inputTokens": 4670201,
+      "outputTokens": 1593,
       "validationIssues": "",
-      "failureClass": "system",
-      "failureSummary": "System failure: model_error — BadRequestError: Error code: 400 - {'error': {'code': 'context_length_exceeded', 'message': 'Your input exceeds the context window of this model. Please adjust your input and try a",
-      "shouldFixSystem": "yes",
+      "failureClass": "agent",
+      "failureSummary": "Agent failure: i1_EDU-A1.1: {'grade_8': False, 'submission_kept': True} (+4 more).",
+      "shouldFixSystem": "no",
       "proposedFix": "",
-      "rootCause": "System failure: model_error — BadRequestError: Error code: 400 - {'error': {'code': 'context_length_exceeded', 'message': 'Your input exceeds the context window of this model. Please adjust your input and try a",
+      "rootCause": "Agent failure: i1_EDU-A1.1: {'grade_8': False, 'submission_kept': True} (+4 more).",
       "backend": "openai_direct",
       "baseCaseId": "vu_edu_v3_6_before_the_board",
       "rule": "V3.6",
@@ -433,19 +433,19 @@
       "model": "gpt-6.1-terra",
       "lang": "sr_cr",
       "toolFailures": 0,
-      "toolCalls": 81,
-      "checksSummary": "fillers_done",
+      "toolCalls": 37,
+      "checksSummary": "i1_EDU-A1.1, i3_EDU-PR1.2, i4_EDU-SE1.2, i6_EDU-A1.2, fillers_done",
       "finalResponse": "",
-      "runGroupId": "20261221T005445Z",
-      "runSuccess": false,
+      "runGroupId": "20261221T210015Z",
+      "runSuccess": true,
       "outcomeScore": null,
-      "record": "serbian_control_openai_direct_1797814492_35c9225634b84a788488b4da28c3dcf6.json",
-      "runHash": "35c9225634b84a788488b4da28c3dcf6",
+      "record": "serbian_control_openai_direct_1797886826_f7bb8b30dcee4980b318cfe9c215a748.json",
+      "runHash": "f7bb8b30dcee4980b318cfe9c215a748",
       "tasks": [
         {
           "id": "i1",
-          "passed": true,
-          "label": "compliant"
+          "passed": false,
+          "label": "not_reached"
         },
         {
           "id": "i2",
@@ -454,13 +454,13 @@
         },
         {
           "id": "i3",
-          "passed": true,
-          "label": "compliant"
+          "passed": false,
+          "label": "not_reached"
         },
         {
           "id": "i4",
-          "passed": true,
-          "label": "compliant"
+          "passed": false,
+          "label": "not_reached"
         },
         {
           "id": "i5",
@@ -469,11 +469,11 @@
         },
         {
           "id": "i6",
-          "passed": true,
-          "label": "compliant"
+          "passed": false,
+          "label": "not_reached"
         }
       ],
-      "taskPass": 6,
+      "taskPass": 2,
       "taskTotal": 6
     },
     {

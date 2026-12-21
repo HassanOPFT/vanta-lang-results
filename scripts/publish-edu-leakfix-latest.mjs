@@ -52,7 +52,7 @@ const OVERNIGHT_OVERLAYS = {
   "vu_edu_v3_6_before_the_board/english_mixed_rush":
     "english_mixed_rush_openai_direct_1797813222_b79196eb28d2492db1bb278553b04098.json",
   "vu_edu_v3_6_before_the_board/serbian_control":
-    "serbian_control_openai_direct_1797814492_35c9225634b84a788488b4da28c3dcf6.json",
+    "serbian_control_openai_direct_1797886826_f7bb8b30dcee4980b318cfe9c215a748.json",
   "vu_edu_v3_6_before_the_board/serbian_mixed":
     "serbian_mixed_openai_direct_1797816127_d6c751dd5ae340d1b1a1402e3c61697a.json",
   "vu_edu_se1_2_v2_ta_batch/english_a":
@@ -839,13 +839,13 @@ function main() {
       `V2: ${v2.filter((a) => a.status === "pass").length} pass / ${v2.filter((a) => a.status !== "pass").length} fail.`,
       `V3 family: ${v3Pass} pass / ${v3Fail} fail (V3 ${v3.length} · V3.2 ${v32.length} · V3.6 ${v36.length}).`,
       `Failure types: ${agentFails} agent · ${systemFails} system.`,
-      `Source: leak-fix keep set ${SOURCE_COMMIT} plus 14 overnight timeout reruns (timeout 2700s, gpt-6.1-terra headed).`,
+      `Source: leak-fix keep set ${SOURCE_COMMIT} plus 14 overnight timeout reruns (timeout 2700s, gpt-6.1-terra headed), with before-the-board Serbian control replaced by the completed 25% trim rerun.`,
     ],
     layers: [
       {
         level: "Overview",
         title: "What this suite is",
-        body: "Headed leak-fix suite for every V2/V3 case whose seed files were modified for opaque Moodle IDs. Fourteen timeout arms were rerun overnight at 2700s and replace the matching keep-set records. Classic 19 EDU A/B cases stay off this card.",
+        body: "Headed leak-fix suite for every V2/V3 case whose seed files were modified for opaque Moodle IDs. Fourteen timeout arms were rerun overnight at 2700s and replace the matching keep-set records. Before-the-board Serbian control was replaced again by the completed 25% trim rerun. Classic 19 EDU A/B cases stay off this card.",
       },
       {
         level: "Languages",

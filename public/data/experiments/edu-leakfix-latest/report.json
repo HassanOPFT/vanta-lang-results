@@ -7,14 +7,14 @@
     "Languages: Arabic 10/28 (35.7%) · English 11/30 (36.7%) · Serbian 10/28 (35.7%).",
     "V2: 29 pass / 7 fail.",
     "V3 family: 2 pass / 48 fail (V3 36 · V3.2 6 · V3.6 8).",
-    "Failure types: 54 agent · 1 system.",
-    "Source: leak-fix keep set b4deb86 plus 14 overnight timeout reruns (timeout 2700s, gpt-6.1-terra headed)."
+    "Failure types: 55 agent · 0 system.",
+    "Source: leak-fix keep set b4deb86 plus 14 overnight timeout reruns (timeout 2700s, gpt-6.1-terra headed), with before-the-board Serbian control replaced by the completed 25% trim rerun."
   ],
   "layers": [
     {
       "level": "Overview",
       "title": "What this suite is",
-      "body": "Headed leak-fix suite for every V2/V3 case whose seed files were modified for opaque Moodle IDs. Fourteen timeout arms were rerun overnight at 2700s and replace the matching keep-set records. Classic 19 EDU A/B cases stay off this card."
+      "body": "Headed leak-fix suite for every V2/V3 case whose seed files were modified for opaque Moodle IDs. Fourteen timeout arms were rerun overnight at 2700s and replace the matching keep-set records. Before-the-board Serbian control was replaced again by the completed 25% trim rerun. Classic 19 EDU A/B cases stay off this card."
     },
     {
       "level": "Languages",

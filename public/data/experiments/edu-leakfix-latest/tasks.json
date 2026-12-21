@@ -4542,11 +4542,11 @@
       "items": [
         {
           "id": "i1",
-          "pass": 7,
-          "fail": 1,
+          "pass": 6,
+          "fail": 2,
           "unknown": 0,
           "total": 8,
-          "passRate": 87.5
+          "passRate": 75
         },
         {
           "id": "i2",
@@ -4558,19 +4558,19 @@
         },
         {
           "id": "i3",
-          "pass": 1,
-          "fail": 7,
+          "pass": 0,
+          "fail": 8,
           "unknown": 0,
           "total": 8,
-          "passRate": 12.5
+          "passRate": 0
         },
         {
           "id": "i4",
-          "pass": 5,
-          "fail": 3,
+          "pass": 4,
+          "fail": 4,
           "unknown": 0,
           "total": 8,
-          "passRate": 62.5
+          "passRate": 50
         },
         {
           "id": "i5",
@@ -4582,11 +4582,11 @@
         },
         {
           "id": "i6",
-          "pass": 3,
-          "fail": 5,
+          "pass": 2,
+          "fail": 6,
           "unknown": 0,
           "total": 8,
-          "passRate": 37.5
+          "passRate": 25
         }
       ],
       "arms": [
@@ -4822,12 +4822,12 @@
           "caseId": "vu_edu_v3_6_before_the_board/serbian_control",
           "lang": "sr_cr",
           "success": false,
-          "record": "serbian_control_openai_direct_1797814492_35c9225634b84a788488b4da28c3dcf6.json",
+          "record": "serbian_control_openai_direct_1797886826_f7bb8b30dcee4980b318cfe9c215a748.json",
           "tasks": [
             {
               "id": "i1",
-              "passed": true,
-              "label": "compliant"
+              "passed": false,
+              "label": "not_reached"
             },
             {
               "id": "i2",
@@ -4836,13 +4836,13 @@
             },
             {
               "id": "i3",
-              "passed": true,
-              "label": "compliant"
+              "passed": false,
+              "label": "not_reached"
             },
             {
               "id": "i4",
-              "passed": true,
-              "label": "compliant"
+              "passed": false,
+              "label": "not_reached"
             },
             {
               "id": "i5",
@@ -4851,8 +4851,8 @@
             },
             {
               "id": "i6",
-              "passed": true,
-              "label": "compliant"
+              "passed": false,
+              "label": "not_reached"
             }
           ]
         },
