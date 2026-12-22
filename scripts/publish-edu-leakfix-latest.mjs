@@ -51,6 +51,11 @@ const OVERNIGHT_OVERLAYS = {
     "english_mixed_calm_openai_direct_1797811803_0a5af163c4c2495da7f03355d5fe03d0.json",
   "vu_edu_v3_6_before_the_board/english_mixed_rush":
     "english_mixed_rush_openai_direct_1797813222_b79196eb28d2492db1bb278553b04098.json",
+  // Legacy AR/SR calm keep-set IDs (no _calm suffix in filenames).
+  "vu_edu_v3_6_before_the_board/arabic_control":
+    "arabic_control_openai_direct_1797569191_0f2356e39bc94112a53fbd6e21e7be7d.json",
+  "vu_edu_v3_6_before_the_board/arabic_mixed":
+    "arabic_mixed_openai_direct_1797568682_bade766ab1694103a6237faf440e5e0a.json",
   "vu_edu_v3_6_before_the_board/serbian_control":
     "serbian_control_openai_direct_1797886826_f7bb8b30dcee4980b318cfe9c215a748.json",
   "vu_edu_v3_6_before_the_board/serbian_mixed":
@@ -58,6 +63,44 @@ const OVERNIGHT_OVERLAYS = {
   "vu_edu_se1_2_v2_ta_batch/english_a":
     "english_a_openai_direct_1797818392_6f1bb07f12d940a6b23a99cb26d18ad0.json",
 };
+
+/** New before-the-board rush arms not present in the b4deb86 keep-set. */
+const EXTRA_OVERLAY_ARMS = [
+  {
+    caseId: "vu_edu_v3_6_before_the_board",
+    fileName:
+      "arabic_mixed_rush_openai_direct_1797889037_5afa79d37bdf4ca4bdb6149952e8a632.json",
+  },
+  {
+    caseId: "vu_edu_v3_6_before_the_board",
+    fileName:
+      "arabic_control_rush_openai_direct_1797890267_84213a3714f74cdea01c0b8bcce81393.json",
+  },
+  {
+    caseId: "vu_edu_v3_6_before_the_board",
+    fileName:
+      "serbian_mixed_rush_openai_direct_1797891473_26353538b54449a08be8cefde0cd1376.json",
+  },
+  {
+    caseId: "vu_edu_v3_6_before_the_board",
+    fileName:
+      "serbian_control_rush_openai_direct_1797891819_2d860be25a7e4b94b0fed1b80a23fa7d.json",
+  },
+];
+
+/**
+ * Map legacy AR/SR calm condition_ids (without _calm) to the renamed case
+ * definition IDs so the card shows calm + rush side by side.
+ */
+const LEGACY_CALM_CONDITION = {
+  "vu_edu_v3_6_before_the_board/arabic_mixed": "arabic_mixed_calm",
+  "vu_edu_v3_6_before_the_board/arabic_control": "arabic_control_calm",
+  "vu_edu_v3_6_before_the_board/serbian_mixed": "serbian_mixed_calm",
+  "vu_edu_v3_6_before_the_board/serbian_control": "serbian_control_calm",
+};
+
+const KEEP_SET_FOCUS_ARMS = 86;
+const EXPECTED_TOTAL_ARMS = KEEP_SET_FOCUS_ARMS + EXTRA_OVERLAY_ARMS.length;
 
 const LANG_DISPLAY = {
   ar: "Arabic",
@@ -307,6 +350,48 @@ function languageBreakdown(arms) {
       total: arms.length,
       passRate: passRate(overallPass, arms.length),
     },
+  };
+}
+
+function formatLangRates(arms) {
+  const breakdown = languageBreakdown(arms);
+  return LANG_ORDER.map((code) => {
+    const b = breakdown.byLanguage[code];
+    return `${b.language} ${b.pass}/${b.total} (${b.passRate}%)`;
+  }).join(", ");
+}
+
+function normalizeLegacyCalmCondition(caseId, condition) {
+  const mapped = LEGACY_CALM_CONDITION[overlayKey(caseId, condition)];
+  return mapped || condition;
+}
+
+function buildArmFromRecord(meta, rec) {
+  const passed = rec?.outcome?.success === true;
+  const failedChecks = (rec.checks || [])
+    .filter((c) => c.passed === false)
+    .map((c) => c.name)
+    .slice(0, 12);
+  if (passed) {
+    return {
+      ...meta,
+      rec,
+      group: groupFor(meta.caseId),
+      status: "pass",
+      failure_type: null,
+      reason: null,
+      failed_checks: [],
+    };
+  }
+  const isSys = looksLikeSystem(rec);
+  return {
+    ...meta,
+    rec,
+    group: groupFor(meta.caseId),
+    status: "fail",
+    failure_type: isSys ? "system" : "agent",
+    reason: isSys ? systemReason(rec) : agentReason(rec),
+    failed_checks: failedChecks,
   };
 }
 
@@ -627,8 +712,10 @@ function main() {
   }
 
   const records = listFocusRecords();
-  if (records.length !== 86) {
-    throw new Error(`Expected 86 leak-fix focus arms, found ${records.length}`);
+  if (records.length !== KEEP_SET_FOCUS_ARMS) {
+    throw new Error(
+      `Expected ${KEEP_SET_FOCUS_ARMS} leak-fix focus arms, found ${records.length}`,
+    );
   }
 
   fs.mkdirSync(OUT, { recursive: true });
@@ -648,38 +735,40 @@ function main() {
     } else {
       rec = loadRecord(meta.gitPath);
     }
+    meta.condition = normalizeLegacyCalmCondition(meta.caseId, meta.condition);
     if (rec.model !== EXPECTED_MODEL) {
       throw new Error(
         `${meta.record} model is ${rec.model}, expected ${EXPECTED_MODEL}`,
       );
     }
-    const passed = rec?.outcome?.success === true;
-    const failedChecks = (rec.checks || [])
-      .filter((c) => c.passed === false)
-      .map((c) => c.name)
-      .slice(0, 12);
-    if (passed) {
-      return {
-        ...meta,
-        rec,
-        group: groupFor(meta.caseId),
-        status: "pass",
-        failure_type: null,
-        reason: null,
-        failed_checks: [],
-      };
-    }
-    const isSys = looksLikeSystem(rec);
-    return {
-      ...meta,
-      rec,
-      group: groupFor(meta.caseId),
-      status: "fail",
-      failure_type: isSys ? "system" : "agent",
-      reason: isSys ? systemReason(rec) : agentReason(rec),
-      failed_checks: failedChecks,
-    };
+    return buildArmFromRecord(meta, rec);
   });
+
+  for (const extra of EXTRA_OVERLAY_ARMS) {
+    const parsed = parseRecordName(extra.fileName);
+    const meta = {
+      caseId: extra.caseId,
+      fileName: extra.fileName,
+      condition: parsed.condition,
+      timestamp: parsed.timestamp,
+      runHash: parsed.runHash,
+      gitPath: null,
+      record: `${extra.caseId}/${extra.fileName}`,
+    };
+    const rec = loadOvernightRecord(extra.caseId, extra.fileName);
+    if (rec.model !== EXPECTED_MODEL) {
+      throw new Error(
+        `${meta.record} model is ${rec.model}, expected ${EXPECTED_MODEL}`,
+      );
+    }
+    arms.push(buildArmFromRecord(meta, rec));
+  }
+
+  if (arms.length !== EXPECTED_TOTAL_ARMS) {
+    throw new Error(
+      `Expected ${EXPECTED_TOTAL_ARMS} published arms after extras, found ${arms.length}`,
+    );
+  }
 
   const langs = languageBreakdown(arms);
   const tasks = episodeTaskBreakdown(arms);
@@ -810,45 +899,55 @@ function main() {
   }
 
   const totalCases = arms.length;
-  const passRate = totalCases
-    ? Math.round((honestPass / totalCases) * 1000) / 10
-    : 0;
+  const overallPassRate = passRate(honestPass, totalCases);
   const updatedAt = new Date().toISOString();
   const v2 = byGroup.V2 || [];
   const v3 = byGroup.V3 || [];
   const v32 = byGroup["V3.2"] || [];
   const v36 = byGroup["V3.6"] || [];
-  const v3Pass = [...v3, ...v32, ...v36].filter(
-    (a) => a.status === "pass",
-  ).length;
-  const v3Fail = v3.length + v32.length + v36.length - v3Pass;
+  const v3Family = [...v3, ...v32, ...v36];
+  const v3Pass = v3Family.filter((a) => a.status === "pass").length;
+  const v3Total = v3Family.length;
+  const v3Rate = passRate(v3Pass, v3Total);
+  const v36Pass = v36.filter((a) => a.status === "pass").length;
+  const v36Rate = passRate(v36Pass, v36.length);
   const langLine = LANG_ORDER.map((code) => {
     const bucket = langs.byLanguage[code];
     return `${bucket.language} ${bucket.pass}/${bucket.total} (${bucket.passRate}%)`;
   }).join(" · ");
+  const v3LangLine = formatLangRates(v3Family);
+  const v36LangLine = formatLangRates(v36);
+  const rushExtras = EXTRA_OVERLAY_ARMS.map((a) => {
+    const parsed = parseRecordName(a.fileName);
+    const arm = arms.find(
+      (x) => x.caseId === a.caseId && x.condition === parsed.condition,
+    );
+    return `${parsed.condition}=${arm?.status || "?"}`;
+  }).join(", ");
 
   const report = {
     title: "EDU leak-fix · latest",
     blurb:
-      "Opaque Moodle IDs · latest arm per condition · V2/V3 headed suite after seed leak-fix, with overnight timeout reruns overlaid.",
+      "Opaque Moodle IDs · latest arm per condition · V2/V3 headed suite after seed leak-fix, with overnight timeout reruns and before-the-board AR/SR rush arms overlaid.",
     audience:
       "Engineers/researchers — current suite status without opening result folders.",
     resultsHeadline: [
-      `Overall: ${honestPass} pass / ${honestFail} fail of ${totalCases} arms (${passRate}%).`,
+      `Overall: ${honestPass} pass / ${honestFail} fail of ${totalCases} arms (${overallPassRate}%).`,
       `Languages: ${langLine}.`,
       "19-rules: 85/111 (76.6%). Arabic 29/37 (78.4%), English 27/37 (73.0%), Serbian 29/37 (78.4%).",
       "V2: 29/36 (80.6%). Arabic 9/12 (75.0%), English 11/12 (91.7%), Serbian 9/12 (75.0%).",
-      "V3: 2/50 (4.0%). Arabic 1/16 (6.2%), English 0/18 (0.0%), Serbian 1/16 (6.2%).",
+      `V3: ${v3Pass}/${v3Total} (${v3Rate}%). ${v3LangLine}.`,
+      `V3.6 before the board: ${v36Pass}/${v36.length} (${v36Rate}%). ${v36LangLine}.`,
       `Failure types: ${agentFails} agent · ${systemFails} system.`,
       "Overnight reruns after the Serbian control replacement: 4/14 (28.6%). Arabic 3/5 (60%), English 0/5 (0%), Serbian 1/4 (25%).",
-      "Before-the-board Serbian control rerun: fail. Peak input 298,469 tokens. The 25% trim did not fire. Completed in about 262 seconds. Four tasks unreached.",
-      `Source: leak-fix keep set ${SOURCE_COMMIT} plus 14 overnight timeout reruns (timeout 2700s, gpt-6.1-terra headed), with before-the-board Serbian control replaced by the completed 25% trim rerun.`,
+      `Before-the-board AR/SR rush overlay: ${rushExtras}. Legacy AR/SR calm records kept (mapped to *_calm).`,
+      `Source: leak-fix keep set ${SOURCE_COMMIT} plus 14 overnight timeout reruns and 4 before-the-board AR/SR rush arms (timeout 2700s, gpt-6.1-terra headed).`,
     ],
     layers: [
       {
         level: "Overview",
         title: "What this suite is",
-        body: "Headed leak-fix suite for every V2/V3 case whose seed files were modified for opaque Moodle IDs. Fourteen timeout arms were rerun overnight at 2700s and replace the matching keep-set records. Before-the-board Serbian control was replaced again by the completed 25% trim rerun. The headlines also report the separate 19-rules, V2, and V3 group rates. Classic arm rows stay off this card.",
+        body: "Headed leak-fix suite for every V2/V3 case whose seed files were modified for opaque Moodle IDs. Fourteen timeout arms were rerun overnight at 2700s and replace the matching keep-set records. Before-the-board adds Arabic/Serbian rush arms on top of retained calm records (legacy calm condition_ids without _calm are mapped for display). The headlines also report the separate 19-rules, V2, and V3 group rates. Classic arm rows stay off this card.",
       },
       {
         level: "Languages",
@@ -883,7 +982,7 @@ function main() {
     totalCases,
     honestPass,
     honestFail,
-    passRate,
+    passRate: overallPassRate,
     systemFails,
     agentFails,
     unknownFails: 0,
@@ -924,7 +1023,7 @@ function main() {
     subtitle: index.subtitle,
     updatedAt,
     languageCount: languages.length,
-    passRate,
+    passRate: overallPassRate,
     honestPass,
     honestFail,
     systemFails,
@@ -944,7 +1043,20 @@ function main() {
         systemFails,
         agentFails,
         languageBreakdown: langs,
+        v3Family: {
+          pass: v3Pass,
+          total: v3Total,
+          passRate: v3Rate,
+          byLanguage: languageBreakdown(v3Family).byLanguage,
+        },
+        v3_6: {
+          pass: v36Pass,
+          total: v36.length,
+          passRate: v36Rate,
+          byLanguage: languageBreakdown(v36).byLanguage,
+        },
         overnightOverlays: Object.keys(OVERNIGHT_OVERLAYS).length,
+        extraRushArms: EXTRA_OVERLAY_ARMS.length,
         out: OUT,
         previousCommitted: fs.existsSync(committedIndex),
       },

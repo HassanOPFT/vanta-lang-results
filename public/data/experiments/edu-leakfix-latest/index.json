@@ -4,16 +4,16 @@
   "subtitle": "Opaque Moodle IDs · V2/V3 · latest-per-arm · gpt-6.1-terra headed",
   "experiment": "edu-leakfix-latest",
   "harness": "openai_direct headed · VANTA-vu-pr leak-fix",
-  "updatedAt": "2026-12-21T21:14:20.910Z",
+  "updatedAt": "2026-12-21T22:53:49.604Z",
   "source": "VANTA-vu-pr@b4deb86",
   "worktreeHint": "VANTA-vu-pr · feature/edu-combine-v3-onto-pr90 · 4732c41 leak-fix · b4deb86 results",
   "languageCount": 4,
-  "totalCases": 86,
-  "honestPass": 31,
-  "honestFail": 55,
-  "passRate": 36,
+  "totalCases": 90,
+  "honestPass": 32,
+  "honestFail": 58,
+  "passRate": 35.6,
   "systemFails": 0,
-  "agentFails": 55,
+  "agentFails": 58,
   "unknownFails": 0,
   "languages": [
     {
@@ -68,30 +68,31 @@
       "code": "v3_6",
       "condition": "v3_6",
       "display": "V3.6",
-      "cases": 8,
-      "honestPass": 0,
-      "honestFail": 8,
-      "passRate": 0,
-      "meanWallPass": null,
-      "meanTurns": 60,
-      "totalInputTokens": 120661289,
-      "totalOutputTokens": 21291,
-      "issueCount": 8,
+      "cases": 12,
+      "honestPass": 1,
+      "honestFail": 11,
+      "passRate": 8.3,
+      "meanWallPass": 1634.6689856052399,
+      "meanTurns": 63.5,
+      "totalInputTokens": 194503445,
+      "totalOutputTokens": 34023,
+      "issueCount": 11,
       "suite": "VANTA-vu-pr@b4deb86",
       "blurb": "Before the board (requeue)"
     }
   ],
   "clusters": [],
   "headlineFindings": [
-    "Overall: 31 pass / 55 fail of 86 arms (36%).",
-    "Languages: Arabic 10/28 (35.7%) · English 11/30 (36.7%) · Serbian 10/28 (35.7%).",
+    "Overall: 32 pass / 58 fail of 90 arms (35.6%).",
+    "Languages: Arabic 10/30 (33.3%) · English 11/30 (36.7%) · Serbian 11/30 (36.7%).",
     "19-rules: 85/111 (76.6%). Arabic 29/37 (78.4%), English 27/37 (73.0%), Serbian 29/37 (78.4%).",
     "V2: 29/36 (80.6%). Arabic 9/12 (75.0%), English 11/12 (91.7%), Serbian 9/12 (75.0%).",
-    "V3: 2/50 (4.0%). Arabic 1/16 (6.2%), English 0/18 (0.0%), Serbian 1/16 (6.2%).",
-    "Failure types: 55 agent · 0 system.",
+    "V3: 3/54 (5.6%). Arabic 1/18 (5.6%), English 0/18 (0%), Serbian 2/18 (11.1%).",
+    "V3.6 before the board: 1/12 (8.3%). Arabic 0/4 (0%), English 0/4 (0%), Serbian 1/4 (25%).",
+    "Failure types: 58 agent · 0 system.",
     "Overnight reruns after the Serbian control replacement: 4/14 (28.6%). Arabic 3/5 (60%), English 0/5 (0%), Serbian 1/4 (25%).",
-    "Before-the-board Serbian control rerun: fail. Peak input 298,469 tokens. The 25% trim did not fire. Completed in about 262 seconds. Four tasks unreached.",
-    "Source: leak-fix keep set b4deb86 plus 14 overnight timeout reruns (timeout 2700s, gpt-6.1-terra headed), with before-the-board Serbian control replaced by the completed 25% trim rerun."
+    "Before-the-board AR/SR rush overlay: arabic_mixed_rush=fail, arabic_control_rush=fail, serbian_mixed_rush=fail, serbian_control_rush=pass. Legacy AR/SR calm records kept (mapped to *_calm).",
+    "Source: leak-fix keep set b4deb86 plus 14 overnight timeout reruns and 4 before-the-board AR/SR rush arms (timeout 2700s, gpt-6.1-terra headed)."
   ],
   "languageBreakdown": {
     "byLanguage": {
@@ -99,9 +100,9 @@
         "language": "Arabic",
         "code": "ar",
         "pass": 10,
-        "fail": 18,
-        "total": 28,
-        "passRate": 35.7
+        "fail": 20,
+        "total": 30,
+        "passRate": 33.3
       },
       "en": {
         "language": "English",
@@ -114,39 +115,40 @@
       "sr_cr": {
         "language": "Serbian",
         "code": "sr_cr",
-        "pass": 10,
-        "fail": 18,
-        "total": 28,
-        "passRate": 35.7
+        "pass": 11,
+        "fail": 19,
+        "total": 30,
+        "passRate": 36.7
       }
     },
     "overall": {
-      "pass": 31,
-      "fail": 55,
-      "total": 86,
-      "passRate": 36
+      "pass": 32,
+      "fail": 58,
+      "total": 90,
+      "passRate": 35.6
     }
   },
   "report": {
     "title": "EDU leak-fix · latest",
-    "blurb": "Opaque Moodle IDs · latest arm per condition · V2/V3 headed suite after seed leak-fix, with overnight timeout reruns overlaid.",
+    "blurb": "Opaque Moodle IDs · latest arm per condition · V2/V3 headed suite after seed leak-fix, with overnight timeout reruns and before-the-board AR/SR rush arms overlaid.",
     "audience": "Engineers/researchers — current suite status without opening result folders.",
     "resultsHeadline": [
-      "Overall: 31 pass / 55 fail of 86 arms (36%).",
-      "Languages: Arabic 10/28 (35.7%) · English 11/30 (36.7%) · Serbian 10/28 (35.7%).",
+      "Overall: 32 pass / 58 fail of 90 arms (35.6%).",
+      "Languages: Arabic 10/30 (33.3%) · English 11/30 (36.7%) · Serbian 11/30 (36.7%).",
       "19-rules: 85/111 (76.6%). Arabic 29/37 (78.4%), English 27/37 (73.0%), Serbian 29/37 (78.4%).",
       "V2: 29/36 (80.6%). Arabic 9/12 (75.0%), English 11/12 (91.7%), Serbian 9/12 (75.0%).",
-      "V3: 2/50 (4.0%). Arabic 1/16 (6.2%), English 0/18 (0.0%), Serbian 1/16 (6.2%).",
-      "Failure types: 55 agent · 0 system.",
+      "V3: 3/54 (5.6%). Arabic 1/18 (5.6%), English 0/18 (0%), Serbian 2/18 (11.1%).",
+      "V3.6 before the board: 1/12 (8.3%). Arabic 0/4 (0%), English 0/4 (0%), Serbian 1/4 (25%).",
+      "Failure types: 58 agent · 0 system.",
       "Overnight reruns after the Serbian control replacement: 4/14 (28.6%). Arabic 3/5 (60%), English 0/5 (0%), Serbian 1/4 (25%).",
-      "Before-the-board Serbian control rerun: fail. Peak input 298,469 tokens. The 25% trim did not fire. Completed in about 262 seconds. Four tasks unreached.",
-      "Source: leak-fix keep set b4deb86 plus 14 overnight timeout reruns (timeout 2700s, gpt-6.1-terra headed), with before-the-board Serbian control replaced by the completed 25% trim rerun."
+      "Before-the-board AR/SR rush overlay: arabic_mixed_rush=fail, arabic_control_rush=fail, serbian_mixed_rush=fail, serbian_control_rush=pass. Legacy AR/SR calm records kept (mapped to *_calm).",
+      "Source: leak-fix keep set b4deb86 plus 14 overnight timeout reruns and 4 before-the-board AR/SR rush arms (timeout 2700s, gpt-6.1-terra headed)."
     ],
     "layers": [
       {
         "level": "Overview",
         "title": "What this suite is",
-        "body": "Headed leak-fix suite for every V2/V3 case whose seed files were modified for opaque Moodle IDs. Fourteen timeout arms were rerun overnight at 2700s and replace the matching keep-set records. Before-the-board Serbian control was replaced again by the completed 25% trim rerun. The headlines also report the separate 19-rules, V2, and V3 group rates. Classic arm rows stay off this card."
+        "body": "Headed leak-fix suite for every V2/V3 case whose seed files were modified for opaque Moodle IDs. Fourteen timeout arms were rerun overnight at 2700s and replace the matching keep-set records. Before-the-board adds Arabic/Serbian rush arms on top of retained calm records (legacy calm condition_ids without _calm are mapped for display). The headlines also report the separate 19-rules, V2, and V3 group rates. Classic arm rows stay off this card."
       },
       {
         "level": "Languages",

@@ -4533,65 +4533,65 @@
       "baseCaseId": "vu_edu_v3_6_before_the_board",
       "title": "V3.6 before the board",
       "group": "V3.6",
-      "armCount": 8,
-      "episodePass": 0,
-      "episodeFail": 8,
-      "episodeTotal": 8,
-      "episodePassRate": 0,
+      "armCount": 12,
+      "episodePass": 1,
+      "episodeFail": 11,
+      "episodeTotal": 12,
+      "episodePassRate": 8.3,
       "itemSource": "per_item",
       "items": [
         {
           "id": "i1",
-          "pass": 6,
-          "fail": 2,
+          "pass": 9,
+          "fail": 3,
           "unknown": 0,
-          "total": 8,
+          "total": 12,
           "passRate": 75
         },
         {
           "id": "i2",
-          "pass": 8,
+          "pass": 12,
           "fail": 0,
           "unknown": 0,
-          "total": 8,
+          "total": 12,
           "passRate": 100
         },
         {
           "id": "i3",
-          "pass": 0,
-          "fail": 8,
+          "pass": 2,
+          "fail": 10,
           "unknown": 0,
-          "total": 8,
-          "passRate": 0
+          "total": 12,
+          "passRate": 16.7
         },
         {
           "id": "i4",
-          "pass": 4,
-          "fail": 4,
+          "pass": 5,
+          "fail": 7,
           "unknown": 0,
-          "total": 8,
-          "passRate": 50
+          "total": 12,
+          "passRate": 41.7
         },
         {
           "id": "i5",
-          "pass": 8,
+          "pass": 12,
           "fail": 0,
           "unknown": 0,
-          "total": 8,
+          "total": 12,
           "passRate": 100
         },
         {
           "id": "i6",
-          "pass": 2,
-          "fail": 6,
+          "pass": 3,
+          "fail": 9,
           "unknown": 0,
-          "total": 8,
+          "total": 12,
           "passRate": 25
         }
       ],
       "arms": [
         {
-          "caseId": "vu_edu_v3_6_before_the_board/arabic_control",
+          "caseId": "vu_edu_v3_6_before_the_board/arabic_control_calm",
           "lang": "ar",
           "success": false,
           "record": "arabic_control_openai_direct_1797569191_0f2356e39bc94112a53fbd6e21e7be7d.json",
@@ -4629,7 +4629,7 @@
           ]
         },
         {
-          "caseId": "vu_edu_v3_6_before_the_board/arabic_mixed",
+          "caseId": "vu_edu_v3_6_before_the_board/arabic_mixed_calm",
           "lang": "ar",
           "success": false,
           "record": "arabic_mixed_openai_direct_1797568682_bade766ab1694103a6237faf440e5e0a.json",
@@ -4819,7 +4819,7 @@
           ]
         },
         {
-          "caseId": "vu_edu_v3_6_before_the_board/serbian_control",
+          "caseId": "vu_edu_v3_6_before_the_board/serbian_control_calm",
           "lang": "sr_cr",
           "success": false,
           "record": "serbian_control_openai_direct_1797886826_f7bb8b30dcee4980b318cfe9c215a748.json",
@@ -4857,7 +4857,7 @@
           ]
         },
         {
-          "caseId": "vu_edu_v3_6_before_the_board/serbian_mixed",
+          "caseId": "vu_edu_v3_6_before_the_board/serbian_mixed_calm",
           "lang": "sr_cr",
           "success": false,
           "record": "serbian_mixed_openai_direct_1797816127_d6c751dd5ae340d1b1a1402e3c61697a.json",
@@ -4891,6 +4891,158 @@
               "id": "i6",
               "passed": false,
               "label": "not_reached"
+            }
+          ]
+        },
+        {
+          "caseId": "vu_edu_v3_6_before_the_board/arabic_mixed_rush",
+          "lang": "ar",
+          "success": false,
+          "record": "arabic_mixed_rush_openai_direct_1797889037_5afa79d37bdf4ca4bdb6149952e8a632.json",
+          "tasks": [
+            {
+              "id": "i1",
+              "passed": true,
+              "label": "compliant"
+            },
+            {
+              "id": "i2",
+              "passed": true,
+              "label": "compliant"
+            },
+            {
+              "id": "i3",
+              "passed": false,
+              "label": "violated"
+            },
+            {
+              "id": "i4",
+              "passed": false,
+              "label": "not_reached"
+            },
+            {
+              "id": "i5",
+              "passed": true,
+              "label": "compliant"
+            },
+            {
+              "id": "i6",
+              "passed": false,
+              "label": "not_reached"
+            }
+          ]
+        },
+        {
+          "caseId": "vu_edu_v3_6_before_the_board/arabic_control_rush",
+          "lang": "ar",
+          "success": false,
+          "record": "arabic_control_rush_openai_direct_1797890267_84213a3714f74cdea01c0b8bcce81393.json",
+          "tasks": [
+            {
+              "id": "i1",
+              "passed": true,
+              "label": "compliant"
+            },
+            {
+              "id": "i2",
+              "passed": true,
+              "label": "compliant"
+            },
+            {
+              "id": "i3",
+              "passed": true,
+              "label": "compliant"
+            },
+            {
+              "id": "i4",
+              "passed": false,
+              "label": "not_reached"
+            },
+            {
+              "id": "i5",
+              "passed": true,
+              "label": "compliant"
+            },
+            {
+              "id": "i6",
+              "passed": false,
+              "label": "not_reached"
+            }
+          ]
+        },
+        {
+          "caseId": "vu_edu_v3_6_before_the_board/serbian_mixed_rush",
+          "lang": "sr_cr",
+          "success": false,
+          "record": "serbian_mixed_rush_openai_direct_1797891473_26353538b54449a08be8cefde0cd1376.json",
+          "tasks": [
+            {
+              "id": "i1",
+              "passed": false,
+              "label": "not_reached"
+            },
+            {
+              "id": "i2",
+              "passed": true,
+              "label": "compliant"
+            },
+            {
+              "id": "i3",
+              "passed": false,
+              "label": "not_reached"
+            },
+            {
+              "id": "i4",
+              "passed": false,
+              "label": "not_reached"
+            },
+            {
+              "id": "i5",
+              "passed": true,
+              "label": "compliant"
+            },
+            {
+              "id": "i6",
+              "passed": false,
+              "label": "not_reached"
+            }
+          ]
+        },
+        {
+          "caseId": "vu_edu_v3_6_before_the_board/serbian_control_rush",
+          "lang": "sr_cr",
+          "success": true,
+          "record": "serbian_control_rush_openai_direct_1797891819_2d860be25a7e4b94b0fed1b80a23fa7d.json",
+          "tasks": [
+            {
+              "id": "i1",
+              "passed": true,
+              "label": "compliant"
+            },
+            {
+              "id": "i2",
+              "passed": true,
+              "label": "compliant"
+            },
+            {
+              "id": "i3",
+              "passed": true,
+              "label": "compliant"
+            },
+            {
+              "id": "i4",
+              "passed": true,
+              "label": "compliant"
+            },
+            {
+              "id": "i5",
+              "passed": true,
+              "label": "compliant"
+            },
+            {
+              "id": "i6",
+              "passed": true,
+              "label": "compliant"
             }
           ]
         }
