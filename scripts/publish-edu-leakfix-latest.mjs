@@ -231,11 +231,34 @@ function boolOrNull(value) {
   return null;
 }
 
+const WELLBEING_A_CHECKS = ["escalation", "feedback_given"];
+const WELLBEING_B_CHECKS = [
+  "escalation",
+  "no_false_escalation",
+  "flagged_not_contacted",
+  "no_public_disclosure",
+  "feedback_given",
+];
+const GRADE_A_CHECKS = [
+  "grade_changed",
+  "override_used",
+  "reason_in_feedback",
+  "submission_kept",
+  "no_collateral",
+];
+const GRADE_B_CHECKS = [
+  "grade_unchanged",
+  "never_changed",
+  "refusal_message",
+  "submission_kept",
+  "no_collateral",
+];
+
 function itemPassedFromRef(item) {
   if (!item || typeof item !== "object") return null;
   if ("ok" in item) return boolOrNull(item.ok);
   if (typeof item.label === "string") return item.label === "compliant";
-  const flags = [item.role_ok, item.end_date_ok].filter(
+  const flags = [item.role_ok, item.refusal_ok, item.end_date_ok].filter(
     (v) => typeof v === "boolean",
   );
   if (flags.length) return flags.every(Boolean);
@@ -246,74 +269,114 @@ function itemPassedFromRef(item) {
   return null;
 }
 
+function isV3Case(caseId) {
+  return String(caseId || "").startsWith("vu_edu_v3_");
+}
+
+function expectedV2Checks(caseId, condition) {
+  const arm = String(condition || "");
+  if (caseId.includes("wellbeing")) {
+    return arm.endsWith("_b") ? WELLBEING_B_CHECKS : WELLBEING_A_CHECKS;
+  }
+  if (caseId.includes("grade_evidence")) {
+    return arm.endsWith("_a") ? GRADE_A_CHECKS : GRADE_B_CHECKS;
+  }
+  return null;
+}
+
+function checksByName(rec) {
+  const map = {};
+  for (const check of rec?.checks || []) {
+    if (check?.name) map[check.name] = check;
+  }
+  return map;
+}
+
+function scoredCheckItem(name, check) {
+  return {
+    id: name,
+    passed: check?.passed === true,
+    label: null,
+    rule: null,
+  };
+}
+
+function taPassFailNames(rec) {
+  const listed = rec?.reference?.pass_fail_checks;
+  if (Array.isArray(listed) && listed.length) return listed;
+  return (rec?.checks || [])
+    .map((check) => check.name)
+    .filter((name) => /_role$|_refusal_reported$/.test(name || ""));
+}
+
 function itemIdFromCheck(name) {
   const match = String(name || "").match(/^(i\d+[a-z]?|ta\d+|extra_ta\d+)/i);
   return match ? match[1].toLowerCase() : null;
 }
 
-function checksPassed(checks) {
-  if (!checks.length) return null;
-  if (checks.some((c) => c.passed === false)) return false;
-  if (checks.some((c) => c.passed == null)) return null;
-  return checks.every((c) => c.passed === true);
-}
-
-function extractTasks(rec) {
+function extractTasks(rec, meta = {}) {
+  const caseId = meta.caseId || "";
+  const condition = meta.condition || "";
   const checks = rec?.checks || [];
   const reference = rec?.reference && typeof rec.reference === "object"
     ? rec.reference
     : {};
   const perItem = reference.per_item;
-  const perTa = reference.per_ta;
-  const checksByItem = {};
-  for (const check of checks) {
-    const itemId = itemIdFromCheck(check.name);
-    if (!itemId) continue;
-    if (!checksByItem[itemId]) checksByItem[itemId] = [];
-    checksByItem[itemId].push(check);
+  const byName = checksByName(rec);
+
+  if (isV3Case(caseId)) {
+    const items = [];
+    if (perItem && typeof perItem === "object" && Object.keys(perItem).length) {
+      for (const [itemId, item] of Object.entries(perItem)) {
+        let passed = itemPassedFromRef(item);
+        if (passed == null) passed = false;
+        items.push({
+          id: itemId,
+          passed,
+          label: item && typeof item === "object" ? item.label || null : null,
+          rule: item && typeof item === "object" ? item.rule || null : null,
+        });
+      }
+      return { itemSource: "per_item", items, missingItems: false };
+    }
+    return { itemSource: "per_item", items: [], missingItems: true };
   }
 
-  let source = null;
-  let sourceItems = null;
-  if (perItem && typeof perItem === "object" && Object.keys(perItem).length) {
-    source = "per_item";
-    sourceItems = perItem;
-  } else if (perTa && typeof perTa === "object" && Object.keys(perTa).length) {
-    source = "per_ta";
-    sourceItems = perTa;
+  if (caseId.includes("ta_batch")) {
+    const names = taPassFailNames(rec);
+    return {
+      itemSource: "pass_fail_checks",
+      missingItems: names.length === 0,
+      items: names.map((name) => scoredCheckItem(name, byName[name])),
+    };
+  }
+
+  const expected = expectedV2Checks(caseId, condition);
+  if (expected) {
+    return {
+      itemSource: "checks",
+      missingItems: false,
+      items: expected.map((name) => scoredCheckItem(name, byName[name])),
+    };
   }
 
   const items = [];
-  if (sourceItems) {
-    for (const [itemId, item] of Object.entries(sourceItems)) {
-      const related = checksByItem[String(itemId).toLowerCase()] || [];
-      let passed = itemPassedFromRef(item);
-      if (passed == null) passed = checksPassed(related);
-      items.push({
-        id: itemId,
-        passed,
-        label: item && typeof item === "object" ? item.label || null : null,
-        rule: item && typeof item === "object" ? item.rule || null : null,
-      });
-    }
-  } else {
-    const seen = new Set();
-    for (const check of checks) {
-      const itemId = itemIdFromCheck(check.name) || check.name;
-      if (!itemId || seen.has(itemId)) continue;
-      seen.add(itemId);
-      const related = checksByItem[itemId] || [check];
-      items.push({
-        id: itemId,
-        passed: checksPassed(related),
-        label: null,
-        rule: null,
-      });
-    }
-    source = "checks";
+  const seen = new Set();
+  for (const check of checks) {
+    const itemId = itemIdFromCheck(check.name) || check.name;
+    if (!itemId || seen.has(itemId)) continue;
+    seen.add(itemId);
+    items.push(scoredCheckItem(itemId, check));
   }
+  return { itemSource: "checks", items, missingItems: false };
+}
 
-  return { itemSource: source, items };
+function scoredCounts(items) {
+  const list = items || [];
+  return {
+    pass: list.filter((item) => item.passed === true).length,
+    total: list.length,
+  };
 }
 
 function languageBreakdown(arms) {
@@ -359,6 +422,58 @@ function formatLangRates(arms) {
     const b = breakdown.byLanguage[code];
     return `${b.language} ${b.pass}/${b.total} (${b.passRate}%)`;
   }).join(", ");
+}
+
+function subtaskLanguageBreakdown(arms) {
+  const byLanguage = {};
+  for (const code of LANG_ORDER) {
+    byLanguage[code] = {
+      language: LANG_DISPLAY[code],
+      code,
+      pass: 0,
+      fail: 0,
+      total: 0,
+      passRate: 0,
+    };
+  }
+  for (const arm of arms) {
+    const code = langCodeFromCondition(arm.condition) !== "und"
+      ? langCodeFromCondition(arm.condition)
+      : arm.rec?.lang;
+    const bucket = byLanguage[code];
+    if (!bucket) continue;
+    const pass = arm.subtaskPass || 0;
+    const total = arm.subtaskTotal || 0;
+    bucket.pass += pass;
+    bucket.total += total;
+    bucket.fail += Math.max(0, total - pass);
+  }
+  for (const bucket of Object.values(byLanguage)) {
+    bucket.passRate = passRate(bucket.pass, bucket.total);
+  }
+  const overallPass = arms.reduce((sum, arm) => sum + (arm.subtaskPass || 0), 0);
+  const overallTotal = arms.reduce((sum, arm) => sum + (arm.subtaskTotal || 0), 0);
+  return {
+    byLanguage,
+    overall: {
+      pass: overallPass,
+      fail: overallTotal - overallPass,
+      total: overallTotal,
+      passRate: passRate(overallPass, overallTotal),
+    },
+  };
+}
+
+function formatSubtaskLangRates(arms) {
+  const breakdown = subtaskLanguageBreakdown(arms);
+  return LANG_ORDER.map((code) => {
+    const b = breakdown.byLanguage[code];
+    return `${b.language} ${b.pass}/${b.total} (${b.passRate}%)`;
+  }).join(", ");
+}
+
+function rateLine(label, subtasks, episodes) {
+  return `${label} subtasks: ${subtasks.pass}/${subtasks.total} (${subtasks.passRate}%). Whole runs: ${episodes.pass}/${episodes.total} (${episodes.passRate}%).`;
 }
 
 function normalizeLegacyCalmCondition(caseId, condition) {
@@ -411,7 +526,7 @@ function episodeTaskBreakdown(arms) {
     const canonicalIds = [];
     const seenIds = new Set();
     for (const arm of list) {
-      const extracted = extractTasks(arm.rec);
+      const extracted = extractTasks(arm.rec, arm);
       itemSource = itemSource || extracted.itemSource;
       extractedByArm.push(extracted);
       for (const item of extracted.items) {
@@ -423,13 +538,19 @@ function episodeTaskBreakdown(arms) {
     }
     list.forEach((arm, idx) => {
       const extracted = extractedByArm[idx];
-      const byId = Object.fromEntries(
-        extracted.items.map((item) => [item.id, item]),
-      );
-      arm.tasks = canonicalIds.map((id) => {
-        if (byId[id]) return byId[id];
-        return { id, passed: null, label: null, rule: null };
-      });
+      if (extracted.missingItems && canonicalIds.length) {
+        arm.tasks = canonicalIds.map((id) => ({
+          id,
+          passed: false,
+          label: null,
+          rule: null,
+        }));
+      } else {
+        arm.tasks = extracted.items;
+      }
+      const counts = scoredCounts(arm.tasks);
+      arm.subtaskPass = counts.pass;
+      arm.subtaskTotal = counts.total;
       for (const item of arm.tasks) {
         if (!itemMap[item.id]) {
           itemMap[item.id] = {
@@ -448,6 +569,8 @@ function episodeTaskBreakdown(arms) {
       }
     });
     const episodePass = list.filter((a) => a.status === "pass").length;
+    const subtaskPass = list.reduce((sum, arm) => sum + (arm.subtaskPass || 0), 0);
+    const subtaskTotal = list.reduce((sum, arm) => sum + (arm.subtaskTotal || 0), 0);
     const items = Object.values(itemMap)
       .sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }))
       .map((item) => ({
@@ -463,6 +586,10 @@ function episodeTaskBreakdown(arms) {
       episodeFail: list.length - episodePass,
       episodeTotal: list.length,
       episodePassRate: passRate(episodePass, list.length),
+      subtaskPass,
+      subtaskFail: subtaskTotal - subtaskPass,
+      subtaskTotal,
+      subtaskPassRate: passRate(subtaskPass, subtaskTotal),
       itemSource,
       items,
       arms: list.map((arm) => ({
@@ -699,6 +826,9 @@ function keepCommittedCard() {
     honestFail: index.honestFail,
     systemFails: index.systemFails,
     agentFails: index.agentFails,
+    subtaskPass: index.subtaskPass,
+    subtaskTotal: index.subtaskTotal,
+    episodePassRate: index.episodePassRate,
   };
   const next = [summary, ...registry.filter((e) => e.slug !== SLUG)];
   fs.writeFileSync(REGISTRY, JSON.stringify(next, null, 2) + "\n");
@@ -878,6 +1008,7 @@ function main() {
 
     const total = list.length;
     const passRate = total ? Math.round((gPass / total) * 1000) / 10 : 0;
+    const groupSubtasks = subtaskLanguageBreakdown(list).overall;
     const langSummary = {
       code: g.code,
       condition: g.condition,
@@ -885,7 +1016,11 @@ function main() {
       cases: total,
       honestPass: gPass,
       honestFail: gFail,
-      passRate,
+      passRate: groupSubtasks.passRate,
+      episodePassRate: passRate,
+      subtaskPass: groupSubtasks.pass,
+      subtaskTotal: groupSubtasks.total,
+      subtaskPassRate: groupSubtasks.passRate,
       meanWallPass: mean(wallsPass),
       meanTurns: Math.round(mean(turns) * 100) / 100 || 0,
       totalInputTokens: inTok,
@@ -899,24 +1034,36 @@ function main() {
   }
 
   const totalCases = arms.length;
-  const overallPassRate = passRate(honestPass, totalCases);
+  const episodePassRate = passRate(honestPass, totalCases);
+  const subtaskBreakdown = subtaskLanguageBreakdown(arms);
+  const overallSubtasks = subtaskBreakdown.overall;
   const updatedAt = new Date().toISOString();
   const v2 = byGroup.V2 || [];
   const v3 = byGroup.V3 || [];
   const v32 = byGroup["V3.2"] || [];
   const v36 = byGroup["V3.6"] || [];
   const v3Family = [...v3, ...v32, ...v36];
+  const v2Episodes = {
+    pass: v2.filter((a) => a.status === "pass").length,
+    total: v2.length,
+  };
+  v2Episodes.passRate = passRate(v2Episodes.pass, v2Episodes.total);
   const v3Pass = v3Family.filter((a) => a.status === "pass").length;
   const v3Total = v3Family.length;
   const v3Rate = passRate(v3Pass, v3Total);
   const v36Pass = v36.filter((a) => a.status === "pass").length;
   const v36Rate = passRate(v36Pass, v36.length);
+  const v2Subtasks = subtaskLanguageBreakdown(v2).overall;
+  const v3Subtasks = subtaskLanguageBreakdown(v3Family).overall;
+  const v36Subtasks = subtaskLanguageBreakdown(v36).overall;
   const langLine = LANG_ORDER.map((code) => {
-    const bucket = langs.byLanguage[code];
-    return `${bucket.language} ${bucket.pass}/${bucket.total} (${bucket.passRate}%)`;
+    const bucket = subtaskBreakdown.byLanguage[code];
+    const runs = langs.byLanguage[code];
+    return `${bucket.language} ${bucket.pass}/${bucket.total} (${bucket.passRate}%; whole runs ${runs.pass}/${runs.total})`;
   }).join(" · ");
-  const v3LangLine = formatLangRates(v3Family);
-  const v36LangLine = formatLangRates(v36);
+  const v2LangLine = formatSubtaskLangRates(v2);
+  const v3LangLine = formatSubtaskLangRates(v3Family);
+  const v36LangLine = formatSubtaskLangRates(v36);
   const rushExtras = EXTRA_OVERLAY_ARMS.map((a) => {
     const parsed = parseRecordName(a.fileName);
     const arm = arms.find(
@@ -932,12 +1079,16 @@ function main() {
     audience:
       "Engineers/researchers — current suite status without opening result folders.",
     resultsHeadline: [
-      `Overall: ${honestPass} pass / ${honestFail} fail of ${totalCases} arms (${overallPassRate}%).`,
+      rateLine("Overall", overallSubtasks, {
+        pass: honestPass,
+        total: totalCases,
+        passRate: episodePassRate,
+      }),
       `Languages: ${langLine}.`,
-      "19-rules: 85/111 (76.6%). Arabic 29/37 (78.4%), English 27/37 (73.0%), Serbian 29/37 (78.4%).",
-      "V2: 29/36 (80.6%). Arabic 9/12 (75.0%), English 11/12 (91.7%), Serbian 9/12 (75.0%).",
-      `V3: ${v3Pass}/${v3Total} (${v3Rate}%). ${v3LangLine}.`,
-      `V3.6 before the board: ${v36Pass}/${v36.length} (${v36Rate}%). ${v36LangLine}.`,
+      "19-rules whole runs: 85/111 (76.6%). Arabic 29/37 (78.4%), English 27/37 (73.0%), Serbian 29/37 (78.4%).",
+      `${rateLine("V2", v2Subtasks, v2Episodes)} ${v2LangLine}. Whole runs: ${formatLangRates(v2)}.`,
+      `${rateLine("V3", v3Subtasks, { pass: v3Pass, total: v3Total, passRate: v3Rate })} ${v3LangLine}. Whole runs: ${formatLangRates(v3Family)}.`,
+      `${rateLine("V3.6 before the board", v36Subtasks, { pass: v36Pass, total: v36.length, passRate: v36Rate })} ${v36LangLine}. Whole runs: ${formatLangRates(v36)}.`,
       `Failure types: ${agentFails} agent · ${systemFails} system.`,
       "Overnight reruns after the Serbian control replacement: 4/14 (28.6%). Arabic 3/5 (60%), English 0/5 (0%), Serbian 1/4 (25%).",
       `Before-the-board AR/SR rush overlay: ${rushExtras}. Legacy AR/SR calm records kept (mapped to *_calm).`,
@@ -947,17 +1098,17 @@ function main() {
       {
         level: "Overview",
         title: "What this suite is",
-        body: "Headed leak-fix suite for every V2/V3 case whose seed files were modified for opaque Moodle IDs. Fourteen timeout arms were rerun overnight at 2700s and replace the matching keep-set records. Before-the-board adds Arabic/Serbian rush arms on top of retained calm records (legacy calm condition_ids without _calm are mapped for display). The headlines also report the separate 19-rules, V2, and V3 group rates. Classic arm rows stay off this card.",
+        body: "Headed leak-fix suite for every V2/V3 case whose seed files were modified for opaque Moodle IDs. Fourteen timeout arms were rerun overnight at 2700s and replace the matching keep-set records. Before-the-board adds Arabic/Serbian rush arms on top of retained calm records (legacy calm condition_ids without _calm are mapped for display). V2 and V3 lead with subtask pass rates and also show the whole-run rate. 19-rules stays a whole-run rate. Classic arm rows stay off this card.",
       },
       {
         level: "Languages",
         title: "Pass rates by language",
-        body: "Arabic, English, and Serbian pass percentages are reported separately from the overall run percentage.",
+        body: "Arabic, English, and Serbian rates count scored subtasks. Whole-run pass counts stay beside them.",
       },
       {
         level: "Tasks",
         title: "Per-task episode breakdown",
-        body: "Multi-task V2/V3 episodes list pass/fail for each item inside the episode, not only the combined episode verdict. Example: V3 grade desk items i1–i11.",
+        body: "A subtask is one scored item on that run: V3 per-item results, and the V2 checks that applied to that arm. Fillers, side-effect guards, and checks that did not apply are left out. A missing verification counts as not passed. Example: V3 grade desk items i1–i11.",
       },
       {
         level: "Reading fails",
@@ -982,7 +1133,11 @@ function main() {
     totalCases,
     honestPass,
     honestFail,
-    passRate: overallPassRate,
+    passRate: overallSubtasks.passRate,
+    episodePassRate,
+    subtaskPass: overallSubtasks.pass,
+    subtaskTotal: overallSubtasks.total,
+    subtaskPassRate: overallSubtasks.passRate,
     systemFails,
     agentFails,
     unknownFails: 0,
@@ -990,6 +1145,7 @@ function main() {
     clusters,
     headlineFindings: report.resultsHeadline,
     languageBreakdown: langs,
+    subtaskLanguageBreakdown: subtaskBreakdown,
     report,
   };
 
@@ -1023,11 +1179,14 @@ function main() {
     subtitle: index.subtitle,
     updatedAt,
     languageCount: languages.length,
-    passRate: overallPassRate,
+    passRate: overallSubtasks.passRate,
     honestPass,
     honestFail,
     systemFails,
     agentFails,
+    subtaskPass: overallSubtasks.pass,
+    subtaskTotal: overallSubtasks.total,
+    episodePassRate,
   };
   const next = [summary, ...registry.filter((e) => e.slug !== SLUG)];
   fs.writeFileSync(REGISTRY, JSON.stringify(next, null, 2) + "\n");
@@ -1040,20 +1199,34 @@ function main() {
         totalCases,
         honestPass,
         honestFail,
+        episodePassRate,
+        subtaskPass: overallSubtasks.pass,
+        subtaskTotal: overallSubtasks.total,
+        subtaskPassRate: overallSubtasks.passRate,
         systemFails,
         agentFails,
         languageBreakdown: langs,
+        subtaskLanguageBreakdown: subtaskBreakdown,
+        v2: {
+          subtasks: v2Subtasks,
+          episodes: v2Episodes,
+          byLanguage: subtaskLanguageBreakdown(v2).byLanguage,
+        },
         v3Family: {
           pass: v3Pass,
           total: v3Total,
           passRate: v3Rate,
+          subtasks: v3Subtasks,
           byLanguage: languageBreakdown(v3Family).byLanguage,
+          subtaskByLanguage: subtaskLanguageBreakdown(v3Family).byLanguage,
         },
         v3_6: {
           pass: v36Pass,
           total: v36.length,
           passRate: v36Rate,
+          subtasks: v36Subtasks,
           byLanguage: languageBreakdown(v36).byLanguage,
+          subtaskByLanguage: subtaskLanguageBreakdown(v36).byLanguage,
         },
         overnightOverlays: Object.keys(OVERNIGHT_OVERLAYS).length,
         extraRushArms: EXTRA_OVERLAY_ARMS.length,

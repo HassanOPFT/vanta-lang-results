@@ -11,6 +11,9 @@ export type ExperimentSummary = {
   honestFail: number;
   systemFails: number;
   agentFails: number;
+  subtaskPass?: number;
+  subtaskTotal?: number;
+  episodePassRate?: number;
 };
 
 export type ExperimentCluster = {
@@ -37,6 +40,10 @@ export type ExperimentLangSummary = {
   honestPass: number;
   honestFail: number;
   passRate: number;
+  episodePassRate?: number;
+  subtaskPass?: number;
+  subtaskTotal?: number;
+  subtaskPassRate?: number;
   meanWallPass: number | null;
   meanTurns: number;
   totalInputTokens: number;
@@ -131,6 +138,10 @@ export type ExperimentEpisodeTasks = {
   episodeFail: number;
   episodeTotal: number;
   episodePassRate: number;
+  subtaskPass?: number;
+  subtaskFail?: number;
+  subtaskTotal?: number;
+  subtaskPassRate?: number;
   itemSource?: string | null;
   items: ExperimentTaskItemStat[];
   arms?: Array<{
@@ -162,6 +173,10 @@ export type ExperimentIndex = {
   honestPass: number;
   honestFail: number;
   passRate: number;
+  episodePassRate?: number;
+  subtaskPass?: number;
+  subtaskTotal?: number;
+  subtaskPassRate?: number;
   systemFails: number;
   agentFails: number;
   unknownFails: number;
@@ -170,6 +185,7 @@ export type ExperimentIndex = {
   headlineFindings: string[];
   worktreeHint?: string;
   languageBreakdown?: ExperimentLanguageBreakdown;
+  subtaskLanguageBreakdown?: ExperimentLanguageBreakdown;
   /** Flat agent tool list (Moodle WS API track). */
   tools?: ExperimentTool[];
   toolCount?: number;

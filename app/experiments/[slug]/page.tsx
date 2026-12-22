@@ -104,6 +104,10 @@ export default function ExperimentDetailPage() {
   const langsSorted = [...index.languages].sort(
     (a, b) => b.passRate - a.passRate || a.display.localeCompare(b.display),
   );
+  const subtaskBreakdown = index.subtaskLanguageBreakdown;
+  const hasSubtasks =
+    typeof index.subtaskPass === "number" &&
+    typeof index.subtaskTotal === "number";
 
   return (
     <div className="flex flex-col gap-6">
@@ -128,17 +132,39 @@ export default function ExperimentDetailPage() {
             </p>
           </div>
           <Chip className="bg-accent/15 text-accent" size="sm">
-            {formatPercent(index.passRate)}
+            {hasSubtasks
+              ? `${formatPercent(index.passRate)} subtasks`
+              : formatPercent(index.passRate)}
           </Chip>
         </div>
       </header>
 
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {hasSubtasks ? (
+          <StatCard
+            label="Subtasks"
+            value={`${index.subtaskPass}/${index.subtaskTotal}`}
+            hint={formatPercent(index.passRate)}
+          />
+        ) : (
+          <StatCard
+            label="Pass / runs"
+            value={`${index.honestPass}/${index.totalCases}`}
+          />
+        )}
         <StatCard
-          label="Pass / runs"
-          value={`${index.honestPass}/${index.totalCases}`}
+          label={hasSubtasks ? "Whole runs" : "Pass rate"}
+          value={
+            hasSubtasks
+              ? `${index.honestPass}/${index.totalCases}`
+              : formatPercent(index.passRate)
+          }
+          hint={
+            hasSubtasks
+              ? formatPercent(index.episodePassRate ?? 0)
+              : undefined
+          }
         />
-        <StatCard label="Pass rate" value={formatPercent(index.passRate)} />
         <StatCard
           label={isGroupedExperiment(index.slug) ? "Groups" : "Languages"}
           value={String(index.languageCount)}
@@ -150,28 +176,42 @@ export default function ExperimentDetailPage() {
         />
       </section>
 
-      {index.languageBreakdown ? (
+      {subtaskBreakdown || index.languageBreakdown ? (
         <section className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold text-foreground">
-            Pass rate by language
+            {subtaskBreakdown
+              ? "Subtask pass rate by language"
+              : "Pass rate by language"}
           </h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {(["ar", "en", "sr_cr"] as const).map((code) => {
-              const bucket = index.languageBreakdown?.byLanguage[code];
+              const bucket = (subtaskBreakdown || index.languageBreakdown)
+                ?.byLanguage[code];
+              const runs = index.languageBreakdown?.byLanguage[code];
               if (!bucket) return null;
               return (
                 <StatCard
                   key={code}
                   label={bucket.language}
                   value={formatPercent(bucket.passRate)}
-                  hint={`${bucket.pass}/${bucket.total} pass`}
+                  hint={
+                    subtaskBreakdown && runs
+                      ? `${bucket.pass}/${bucket.total} subtasks · whole runs ${runs.pass}/${runs.total}`
+                      : `${bucket.pass}/${bucket.total} pass`
+                  }
                 />
               );
             })}
             <StatCard
               label="Overall"
-              value={formatPercent(index.languageBreakdown.overall.passRate)}
-              hint={`${index.languageBreakdown.overall.pass}/${index.languageBreakdown.overall.total} pass`}
+              value={formatPercent(
+                (subtaskBreakdown || index.languageBreakdown)!.overall.passRate,
+              )}
+              hint={
+                subtaskBreakdown && index.languageBreakdown
+                  ? `${subtaskBreakdown.overall.pass}/${subtaskBreakdown.overall.total} subtasks · whole runs ${index.languageBreakdown.overall.pass}/${index.languageBreakdown.overall.total}`
+                  : `${index.languageBreakdown!.overall.pass}/${index.languageBreakdown!.overall.total} pass`
+              }
             />
           </div>
         </section>
@@ -182,7 +222,7 @@ export default function ExperimentDetailPage() {
       {tasks?.episodes?.length ? (
         <CollapsibleSection
           title="Per-task episode breakdown"
-          description="Each V2/V3 item scored separately from the combined episode verdict"
+          description="Subtask counts lead; whole-run pass stays beside each episode"
           defaultOpen
         >
           <div className="flex flex-col gap-4">
@@ -201,8 +241,9 @@ export default function ExperimentDetailPage() {
                     </p>
                   </div>
                   <Chip size="sm" variant="soft">
-                    episode {episode.episodePass}/{episode.episodeTotal} ·{" "}
-                    {formatPercent(episode.episodePassRate)}
+                    {typeof episode.subtaskTotal === "number"
+                      ? `subtasks ${episode.subtaskPass}/${episode.subtaskTotal} · ${formatPercent(episode.subtaskPassRate ?? 0)} · whole runs ${episode.episodePass}/${episode.episodeTotal}`
+                      : `episode ${episode.episodePass}/${episode.episodeTotal} · ${formatPercent(episode.episodePassRate)}`}
                   </Chip>
                 </div>
                 <div className="overflow-x-auto">
@@ -333,16 +374,30 @@ export default function ExperimentDetailPage() {
                       variant="soft"
                       color={lang.passRate >= 80 ? "success" : "warning"}
                     >
-                      {formatPercent(lang.passRate)}
+                      {formatPercent(lang.subtaskPassRate ?? lang.passRate)}
                     </Chip>
                   </div>
                   <dl className="grid grid-cols-2 gap-2 text-xs text-muted">
                     <div>
-                      <dt>Pass / fail</dt>
+                      <dt>
+                        {typeof lang.subtaskTotal === "number"
+                          ? "Subtasks"
+                          : "Pass / fail"}
+                      </dt>
                       <dd className="tabular-nums text-foreground">
-                        {lang.honestPass} / {lang.honestFail}
+                        {typeof lang.subtaskTotal === "number"
+                          ? `${lang.subtaskPass} / ${lang.subtaskTotal}`
+                          : `${lang.honestPass} / ${lang.honestFail}`}
                       </dd>
                     </div>
+                    {typeof lang.subtaskTotal === "number" ? (
+                      <div>
+                        <dt>Whole runs</dt>
+                        <dd className="tabular-nums text-foreground">
+                          {lang.honestPass} / {lang.cases}
+                        </dd>
+                      </div>
+                    ) : null}
                     <div>
                       <dt>Mean wall (pass)</dt>
                       <dd className="tabular-nums text-foreground">

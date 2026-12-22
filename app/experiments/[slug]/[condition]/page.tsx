@@ -9,7 +9,11 @@ import { CaseTable } from "@/components/case-table";
 import { CollapsibleSection } from "@/components/collapsible-section";
 import { ExperimentCaseBriefs } from "@/components/experiment-case-briefs";
 import { StatCard } from "@/components/stat-card";
-import { loadExperimentLang, toLanguageDetail } from "@/lib/experiments";
+import {
+  loadExperimentLang,
+  toLanguageDetail,
+  type ExperimentLangDetail,
+} from "@/lib/experiments";
 import {
   formatPercent,
   formatSeconds,
@@ -22,13 +26,17 @@ export default function ExperimentLanguagePage() {
   const params = useParams<{ slug: string; condition: string }>();
   const slug = params.slug;
   const condition = params.condition;
+  const [lang, setLang] = useState<ExperimentLangDetail | null>(null);
   const [data, setData] = useState<LanguageDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!slug || !condition) return;
     loadExperimentLang(slug, condition)
-      .then((lang) => setData(toLanguageDetail(lang)))
+      .then((detail) => {
+        setLang(detail);
+        setData(toLanguageDetail(detail));
+      })
       .catch((err: Error) => setError(err.message));
   }, [slug, condition]);
 
@@ -80,14 +88,27 @@ export default function ExperimentLanguagePage() {
           {data.display}
         </h1>
         <p className="text-sm text-muted">
-          {data.honestPass}/{data.cases} PASS · {formatPercent(data.passRate)}
+          {typeof lang?.subtaskTotal === "number"
+            ? `${lang.subtaskPass}/${lang.subtaskTotal} subtasks · ${formatPercent(lang.subtaskPassRate ?? lang.passRate)} · whole runs ${data.honestPass}/${data.cases}`
+            : `${data.honestPass}/${data.cases} PASS · ${formatPercent(data.passRate)}`}
         </p>
       </header>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
-          label="Pass / runs"
-          value={`${data.honestPass}/${data.cases}`}
+          label={
+            typeof lang?.subtaskTotal === "number" ? "Subtasks" : "Pass / runs"
+          }
+          value={
+            typeof lang?.subtaskTotal === "number"
+              ? `${lang.subtaskPass}/${lang.subtaskTotal}`
+              : `${data.honestPass}/${data.cases}`
+          }
+          hint={
+            typeof lang?.subtaskTotal === "number"
+              ? `whole runs ${data.honestPass}/${data.cases}`
+              : undefined
+          }
         />
         <StatCard label="Fails" value={String(data.honestFail)} />
         <StatCard

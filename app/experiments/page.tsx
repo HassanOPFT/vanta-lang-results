@@ -75,7 +75,9 @@ export default function ExperimentsPage() {
                         </p>
                       </div>
                       <Chip className="bg-accent/15 text-accent" size="sm">
-                        {formatPercent(exp.passRate)}
+                        {typeof exp.subtaskTotal === "number"
+                          ? `${formatPercent(exp.passRate)} subtasks`
+                          : formatPercent(exp.passRate)}
                       </Chip>
                     </div>
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -84,9 +86,21 @@ export default function ExperimentsPage() {
                         value={String(exp.languageCount)}
                       />
                       <StatCard
-                        label="Pass"
-                        value={`${exp.honestPass}`}
-                        hint={`${exp.honestFail} fail`}
+                        label={
+                          typeof exp.subtaskTotal === "number"
+                            ? "Subtasks"
+                            : "Pass"
+                        }
+                        value={
+                          typeof exp.subtaskTotal === "number"
+                            ? `${exp.subtaskPass}/${exp.subtaskTotal}`
+                            : `${exp.honestPass}`
+                        }
+                        hint={
+                          typeof exp.subtaskTotal === "number"
+                            ? `whole runs ${exp.honestPass} pass · ${exp.honestFail} fail`
+                            : `${exp.honestFail} fail`
+                        }
                       />
                       <StatCard
                         label="System"

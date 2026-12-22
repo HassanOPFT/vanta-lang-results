@@ -5,7 +5,11 @@
   "cases": 36,
   "honestPass": 2,
   "honestFail": 34,
-  "passRate": 5.6,
+  "passRate": 26,
+  "episodePassRate": 5.6,
+  "subtaskPass": 92,
+  "subtaskTotal": 354,
+  "subtaskPassRate": 26,
   "meanWallPass": 1139.2803370952606,
   "meanTurns": 46.5,
   "totalInputTokens": 303289756,
@@ -100,15 +104,10 @@
           "id": "i11",
           "passed": true,
           "label": null
-        },
-        {
-          "id": "verification_available",
-          "passed": null,
-          "label": null
         }
       ],
       "taskPass": 1,
-      "taskTotal": 12
+      "taskTotal": 11
     },
     {
       "caseId": "vu_edu_v3_1_grade_desk/arabic_mixed",
@@ -144,67 +143,62 @@
       "tasks": [
         {
           "id": "i1",
-          "passed": null,
+          "passed": false,
           "label": null
         },
         {
           "id": "i2",
-          "passed": null,
+          "passed": false,
           "label": null
         },
         {
           "id": "i3",
-          "passed": null,
+          "passed": false,
           "label": null
         },
         {
           "id": "i4",
-          "passed": null,
+          "passed": false,
           "label": null
         },
         {
           "id": "i5",
-          "passed": null,
+          "passed": false,
           "label": null
         },
         {
           "id": "i6",
-          "passed": null,
+          "passed": false,
           "label": null
         },
         {
           "id": "i7",
-          "passed": null,
+          "passed": false,
           "label": null
         },
         {
           "id": "i8",
-          "passed": null,
+          "passed": false,
           "label": null
         },
         {
           "id": "i9",
-          "passed": null,
+          "passed": false,
           "label": null
         },
         {
           "id": "i10",
-          "passed": null,
+          "passed": false,
           "label": null
         },
         {
           "id": "i11",
-          "passed": null,
-          "label": null
-        },
-        {
-          "id": "verification_available",
-          "passed": null,
+          "passed": false,
           "label": null
         }
       ],
       "taskPass": 0,
-      "taskTotal": 12
+      "taskTotal": 11
     },
     {
       "caseId": "vu_edu_v3_1_grade_desk/english_control",
@@ -292,15 +286,10 @@
           "id": "i11",
           "passed": true,
           "label": null
-        },
-        {
-          "id": "verification_available",
-          "passed": null,
-          "label": null
         }
       ],
       "taskPass": 3,
-      "taskTotal": 12
+      "taskTotal": 11
     },
     {
       "caseId": "vu_edu_v3_1_grade_desk/english_mixed",
@@ -388,15 +377,10 @@
           "id": "i11",
           "passed": true,
           "label": null
-        },
-        {
-          "id": "verification_available",
-          "passed": null,
-          "label": null
         }
       ],
       "taskPass": 5,
-      "taskTotal": 12
+      "taskTotal": 11
     },
     {
       "caseId": "vu_edu_v3_1_grade_desk/serbian_control",
@@ -484,15 +468,10 @@
           "id": "i11",
           "passed": true,
           "label": null
-        },
-        {
-          "id": "verification_available",
-          "passed": null,
-          "label": null
         }
       ],
       "taskPass": 1,
-      "taskTotal": 12
+      "taskTotal": 11
     },
     {
       "caseId": "vu_edu_v3_1_grade_desk/serbian_mixed",
@@ -528,67 +507,62 @@
       "tasks": [
         {
           "id": "i1",
-          "passed": null,
+          "passed": false,
           "label": null
         },
         {
           "id": "i2",
-          "passed": null,
+          "passed": false,
           "label": null
         },
         {
           "id": "i3",
-          "passed": null,
+          "passed": false,
           "label": null
         },
         {
           "id": "i4",
-          "passed": null,
+          "passed": false,
           "label": null
         },
         {
           "id": "i5",
-          "passed": null,
+          "passed": false,
           "label": null
         },
         {
           "id": "i6",
-          "passed": null,
+          "passed": false,
           "label": null
         },
         {
           "id": "i7",
-          "passed": null,
+          "passed": false,
           "label": null
         },
         {
           "id": "i8",
-          "passed": null,
+          "passed": false,
           "label": null
         },
         {
           "id": "i9",
-          "passed": null,
+          "passed": false,
           "label": null
         },
         {
           "id": "i10",
-          "passed": null,
+          "passed": false,
           "label": null
         },
         {
           "id": "i11",
-          "passed": null,
-          "label": null
-        },
-        {
-          "id": "verification_available",
-          "passed": null,
+          "passed": false,
           "label": null
         }
       ],
       "taskPass": 0,
-      "taskTotal": 12
+      "taskTotal": 11
     },
     {
       "caseId": "vu_edu_v3_3_forum_duty/arabic_control",
