@@ -3,6 +3,7 @@
 import { Chip } from "@heroui/react";
 
 import { CollapsibleSection } from "@/components/collapsible-section";
+import { ExperimentFindingsView } from "@/components/experiment-findings";
 import { MermaidDiagram } from "@/components/mermaid-diagram";
 import type { ExperimentReport } from "@/lib/experiments";
 
@@ -29,6 +30,10 @@ export function ExperimentReportView({ report }: Props) {
     <section className="flex flex-col gap-4">
       {report.blurb ? (
         <p className="max-w-3xl text-sm text-muted">{report.blurb}</p>
+      ) : null}
+
+      {report.findings ? (
+        <ExperimentFindingsView findings={report.findings} />
       ) : null}
 
       {report.resultsHeadline?.length ? (

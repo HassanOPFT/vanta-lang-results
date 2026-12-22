@@ -78,6 +78,25 @@ export type ExperimentCaseCatalogRow = {
   tldr: string;
 };
 
+export type ExperimentFindingsTable = {
+  title: string;
+  columns: string[];
+  rows: string[][];
+  emphasizeLastRow?: boolean;
+};
+
+export type ExperimentFindingsSection = {
+  title: string;
+  paragraphs?: string[];
+  tables?: ExperimentFindingsTable[];
+};
+
+export type ExperimentFindings = {
+  tldr: string;
+  tables: ExperimentFindingsTable[];
+  sections: ExperimentFindingsSection[];
+};
+
 export type ExperimentReport = {
   title: string;
   blurb: string;
@@ -85,6 +104,7 @@ export type ExperimentReport = {
   layers: ExperimentReportLayer[];
   flows: ExperimentReportFlow[];
   resultsHeadline?: string[];
+  findings?: ExperimentFindings;
   caseCatalog?: ExperimentCaseCatalogRow[];
   toolCount?: {
     total: number;
